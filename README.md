@@ -1,4 +1,4 @@
-# � React Pro Table
+# 📊 React Pro TableX
 
 A **professional-grade, highly customizable** React table component with advanced features including **TypeScript support, virtualization, sorting, filtering, pagination, mobile responsiveness, and accessibility**.
 
@@ -9,6 +9,7 @@ A **professional-grade, highly customizable** React table component with advance
 ## ✨ Features
 
 ### 🎯 Core Features
+
 - 📊 **TypeScript Support** - Full type safety with comprehensive interfaces
 - ⚡ **Virtualization** - Handle 10,000+ rows with smooth performance
 - 🔄 **Advanced Sorting** - Multi-column sorting with custom sort functions
@@ -19,6 +20,7 @@ A **professional-grade, highly customizable** React table component with advance
 - 📄 **Pagination** - Server-side or client-side with customizable options
 
 ### 🔧 Advanced Features
+
 - 🎛️ **Column Management** - Resizable, reorderable, hideable columns
 - ✅ **Row Selection** - Single or multi-select with custom validation
 - 🔗 **Action Buttons** - Customizable actions with permissions
@@ -29,7 +31,7 @@ A **professional-grade, highly customizable** React table component with advance
 
 ---
 
-## � Installation
+## 📦 Installation
 
 ```bash
 npm install react-pro-tablex
@@ -39,62 +41,74 @@ yarn add react-pro-tablex
 
 ---
 
-## � Quick Start
+## 🚀 Quick Start
 
 ### Basic Usage
 
 ```tsx
-import React from 'react';
-import { Table, TableColumn } from 'react-pro-tablex';
+import React from "react";
+import { Table, TableColumn } from "react-pro-tablex";
 
 interface User {
   id: number;
   name: string;
   email: string;
   role: string;
-  status: 'active' | 'inactive';
+  status: "active" | "inactive";
 }
 
 const columns: TableColumn<User>[] = [
   {
-    key: 'id',
-    title: 'ID',
-    dataIndex: 'id',
+    key: "id",
+    title: "ID",
+    dataIndex: "id",
     width: 80,
     sortable: true,
   },
   {
-    key: 'name',
-    title: 'Name',
-    dataIndex: 'name',
+    key: "name",
+    title: "Name",
+    dataIndex: "name",
     sortable: true,
     filterable: true,
     copyable: true,
   },
   {
-    key: 'email',
-    title: 'Email',
-    dataIndex: 'email',
+    key: "email",
+    title: "Email",
+    dataIndex: "email",
     filterable: true,
     copyable: true,
   },
   {
-    key: 'role',
-    title: 'Role',
-    dataIndex: 'role',
+    key: "role",
+    title: "Role",
+    dataIndex: "role",
     filterable: true,
-    filterType: 'select',
+    filterType: "select",
     filterOptions: [
-      { label: 'Admin', value: 'admin' },
-      { label: 'User', value: 'user' },
-      { label: 'Guest', value: 'guest' },
+      { label: "Admin", value: "admin" },
+      { label: "User", value: "user" },
+      { label: "Guest", value: "guest" },
     ],
   },
 ];
 
 const data: User[] = [
-  { id: 1, name: 'John Doe', email: 'john@example.com', role: 'admin', status: 'active' },
-  { id: 2, name: 'Jane Smith', email: 'jane@example.com', role: 'user', status: 'active' },
+  {
+    id: 1,
+    name: "John Doe",
+    email: "john@example.com",
+    role: "admin",
+    status: "active",
+  },
+  {
+    id: 2,
+    name: "Jane Smith",
+    email: "jane@example.com",
+    role: "user",
+    status: "active",
+  },
 ];
 
 function UserTable() {
@@ -107,135 +121,225 @@ function UserTable() {
         pageSize: 10,
         showSizeChanger: true,
       }}
+      globalSearch={true}
+      searchPlaceholder="Search users..."
       actions={[
         {
-          key: 'edit',
-          label: 'Edit',
-          onClick: (record) => console.log('Edit:', record),
-          type: 'primary',
+          key: "edit",
+          label: "Edit",
+          onClick: (record) => console.log("Edit:", record),
+          type: "primary",
+        },
+        {
+          key: "delete",
+          label: "Delete",
+          onClick: (record) => console.log("Delete:", record),
+          type: "danger",
         },
       ]}
       exportConfig={{
-        filename: 'users.csv',
+        filename: "users.csv",
       }}
     />
   );
 }
-      title="User List"
-      enablePagination={true}
-    />
-  );
-}
 
-export default App;
+export default UserTable;
 ```
 
 ---
 
-## 🎨 Customization Options
+## 🎨 API Reference
 
-### **🛠️ Available Props**
-| Prop | Type | Default | Description |
-|-------|------|---------|-------------|
-| `columns` | `array` | `[]` | List of column keys in the dataset |
-| `columnDisplayNames` | `array` | `[]` | User-friendly names for columns |
-| `data` | `array` | `[]` | Data to display in the table |
-| `title` | `string` | `""` | Title of the table |
-| `enablePagination` | `boolean` | `false` | Enables pagination |
-| `currentPaginationPage` | `number` | `0` | Controls pagination state |
-| `paginationCallback` | `function` | `null` | Custom function for fetching paginated data |
-| `hasNextPage` | `boolean` | `false` | Determines if more pages exist |
-| `enableFilter` | `boolean` | `false` | Enables search filtering |
-| `copyableColumns` | `array` | `["email", "id"]` | Columns that allow copying |
-| `onExport` | `function` | `null` | Callback for CSV export |
-| `enableExport` | `boolean` | `false` | Shows an export button |
-| `locale` | `object` | `{}` | Allows localization of labels |
+### **TableProps<T>**
+
+| Prop                | Type                                 | Default       | Description                  |
+| ------------------- | ------------------------------------ | ------------- | ---------------------------- |
+| `columns`           | `TableColumn<T>[]`                   | **required**  | Column definitions           |
+| `data`              | `T[]`                                | **required**  | Table data array             |
+| `title`             | `string`                             | -             | Table title                  |
+| `loading`           | `boolean`                            | `false`       | Loading state                |
+| `pagination`        | `false \| Partial<PaginationConfig>` | -             | Pagination configuration     |
+| `globalSearch`      | `boolean`                            | `false`       | Enable global search         |
+| `searchPlaceholder` | `string`                             | `'Search...'` | Search input placeholder     |
+| `actions`           | `ActionConfig<T>[]`                  | -             | Row action buttons           |
+| `rowSelection`      | `object`                             | -             | Row selection configuration  |
+| `exportConfig`      | `ExportConfig<T>`                    | -             | Export settings              |
+| `theme`             | `Partial<ThemeConfig>`               | -             | Custom theme                 |
+| `locale`            | `Partial<LocaleConfig>`              | -             | Internationalization         |
+| `virtualization`    | `Partial<VirtualizationConfig>`      | -             | Virtualization settings      |
+| `responsive`        | `boolean`                            | `true`        | Mobile responsive mode       |
+| `stickyHeader`      | `boolean`                            | `false`       | Sticky table header          |
+| `containerStyle`    | `CSSProperties`                      | -             | Container styles             |
+| `className`         | `string`                             | -             | Custom CSS class             |
+| `testId`            | `string`                             | -             | Data-testid attribute        |
+| `ariaLabel`         | `string`                             | -             | ARIA label for accessibility |
+
+### **TableColumn<T>**
+
+| Property        | Type                                            | Description               |
+| --------------- | ----------------------------------------------- | ------------------------- |
+| `key`           | `string`                                        | Unique column identifier  |
+| `title`         | `string`                                        | Column header text        |
+| `dataIndex`     | `string \| function`                            | Data accessor             |
+| `render`        | `function`                                      | Custom cell renderer      |
+| `width`         | `string \| number`                              | Column width              |
+| `sortable`      | `boolean`                                       | Enable sorting            |
+| `sorter`        | `function`                                      | Custom sort function      |
+| `filterable`    | `boolean`                                       | Enable filtering          |
+| `filterType`    | `'text' \| 'select' \| 'dateRange' \| 'number'` | Filter type               |
+| `filterOptions` | `{label: string, value: any}[]`                 | Options for select filter |
+| `copyable`      | `boolean`                                       | Enable copy to clipboard  |
+| `align`         | `'left' \| 'center' \| 'right'`                 | Text alignment            |
+| `fixed`         | `'left' \| 'right'`                             | Fixed column position     |
+| `hidden`        | `boolean`                                       | Hide column               |
 
 ---
 
-## 🌍 Localization Support
+## 🌍 Internationalization
 
-The table supports multiple languages via the `locale` prop:
+Customize labels for different languages using the `locale` prop:
 
-```jsx
+```tsx
 <Table
+  data={data}
+  columns={columns}
   locale={{
-    filterLabel: "Filtrar",
-    noRecords: "No hay registros para mostrar.",
-    previous: "Anterior",
-    next: "Siguiente",
-    itemsPerPageLabel: "Mostrar ítems",
-    exportButtonLabel: "Exportar CSV"
+    filterPlaceholder: "Filtrar...",
+    noData: "No hay datos",
+    loading: "Cargando...",
+    itemsPerPage: "Elementos por página",
+    exportCSV: "Exportar CSV",
+    pagination: {
+      previous: "Anterior",
+      next: "Siguiente",
+      page: "Página",
+      total: "Total",
+    },
   }}
 />
 ```
 
 ---
 
-## 🗃️ Styling & Theming
+## 🎨 Theming & Styling
 
-You can override the default styles via **CSS Modules**:
+Customize the table appearance with CSS variables or the `theme` prop:
 
-```css
-/* Custom styles in your CSS */
-.customTable .tableContainer {
-  background-color: #f8f9fa;
-  border-radius: 10px;
-  padding: 20px;
-}
-```
-
-Use the `tableStyle`, `columnHeaderStyle`, and `tableRowStyle` props for inline styling.
-
----
-
-## 📄 Export to CSV
-
-To enable exporting, provide an `onExport` function:
-
-```jsx
-const handleExport = (filteredData, columns, columnDisplayNames) => {
-  console.log("Exporting data:", filteredData);
-};
-
-<Table data={data} onExport={handleExport} enableExport={true} />;
-```
-
----
-
-## 🔥 Advanced Example (With Actions)
-
-```jsx
+```tsx
 <Table
-  columns={["name", "email", "status"]}
-  columnDisplayNames={["Name", "Email", "Status"]}
-  data=[
-    { name: "Alice", email: "alice@example.com", status: "Active" },
-    { name: "Bob", email: "bob@example.com", status: "Inactive" }
-  ]
-  hasActionColumn={true}
-  hasViewColumn={true}
-  onEditClick={(row) => console.log("Editing:", row)}
-  onDeleteClick={(row) => console.log("Deleting:", row)}
-  onViewClick={(row) => console.log("Viewing:", row)}
-  enablePagination={true}
+  data={data}
+  columns={columns}
+  theme={{
+    primaryColor: "#3b82f6",
+    borderColor: "#e5e7eb",
+    headerBg: "#f9fafb",
+    rowHoverBg: "#f3f4f6",
+  }}
+  containerStyle={{
+    borderRadius: "12px",
+    boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+  }}
 />
 ```
 
 ---
 
+## 📤 CSV Export
+
+Enable data export with the `exportConfig` prop:
+
+```tsx
+<Table
+  data={data}
+  columns={columns}
+  exportConfig={{
+    filename: "my-data.csv",
+    columns: ["name", "email", "status"],
+    includeHeader: true,
+  }}
+/>
+```
+
+---
+
+## 🔥 Advanced Examples
+
+### With Row Selection
+
+```tsx
+const [selectedKeys, setSelectedKeys] = useState<(string | number)[]>([]);
+
+<Table
+  data={data}
+  columns={columns}
+  rowSelection={{
+    type: "checkbox",
+    selectedKeys,
+    onChange: (keys, rows) => {
+      setSelectedKeys(keys);
+      console.log("Selected:", rows);
+    },
+  }}
+/>;
+```
+
+### With Virtualization (10,000+ Rows)
+
+```tsx
+<Table
+  data={largeDataset}
+  columns={columns}
+  virtualization={{
+    enabled: true,
+    estimatedRowHeight: 48,
+    overscan: 5,
+  }}
+/>
+```
+
+### With Custom Filters
+
+```tsx
+const columns: TableColumn<User>[] = [
+  {
+    key: "status",
+    title: "Status",
+    dataIndex: "status",
+    filterable: true,
+    filterType: "select",
+    filterOptions: [
+      { label: "Active", value: "active" },
+      { label: "Inactive", value: "inactive" },
+    ],
+  },
+  {
+    key: "createdAt",
+    title: "Created",
+    dataIndex: "createdAt",
+    filterable: true,
+    filterType: "dateRange",
+  },
+];
+```
+
+---
+
 ## 💜 License
+
 This project is licensed under the **MIT License**.
 
 ---
 
 ## 🛠️ Contributing
+
 Pull requests and feature suggestions are welcome!  
 Feel free to fork the repository and create a PR.
 
 ---
 
 ## 📩 Support & Feedback
+
 If you encounter any issues or have questions, open an **issue** on GitHub.
 
 🔗 **GitHub Repository:** [https://github.com/mohamed-aje/react-custom-table](https://github.com/mohamed-aje/react-custom-table)
