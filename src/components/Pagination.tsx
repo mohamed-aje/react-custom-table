@@ -1,7 +1,12 @@
-import React from 'react';
-import { MdNavigateBefore, MdNavigateNext, MdFirstPage, MdLastPage } from 'react-icons/md';
-import { LocaleConfig } from '../types';
-import styles from '../styles/Pagination.module.css';
+import React from "react";
+import {
+  MdNavigateBefore,
+  MdNavigateNext,
+  MdFirstPage,
+  MdLastPage,
+} from "react-icons/md";
+import { LocaleConfig } from "../types";
+import styles from "../styles/Pagination.module.css";
 
 export interface PaginationProps {
   current: number;
@@ -12,7 +17,9 @@ export interface PaginationProps {
   onPageSizeChange?: (pageSize: number) => void;
   showSizeChanger?: boolean;
   showQuickJumper?: boolean;
-  showTotal?: boolean | ((total: number, range: [number, number]) => React.ReactNode);
+  showTotal?:
+    | boolean
+    | ((total: number, range: [number, number]) => React.ReactNode);
   locale: LocaleConfig;
   testId?: string;
 }
@@ -28,15 +35,15 @@ export const Pagination: React.FC<PaginationProps> = ({
   showQuickJumper = false,
   showTotal = true,
   locale,
-  testId = 'pagination',
+  testId = "pagination",
 }) => {
   const startIndex = (current - 1) * pageSize + 1;
   const endIndex = Math.min(current * pageSize, total);
 
   const renderTotal = () => {
     if (showTotal === false) return null;
-    
-    if (typeof showTotal === 'function') {
+
+    if (typeof showTotal === "function") {
       return showTotal(total, [startIndex, endIndex]);
     }
 
@@ -61,7 +68,7 @@ export const Pagination: React.FC<PaginationProps> = ({
       pages.push(
         <button
           key={i}
-          className={`${styles.pageNumber} ${i === current ? styles.active : ''}`}
+          className={`${styles.pageNumber} ${i === current ? styles.active : ""}`}
           onClick={() => onChange(i)}
           data-testid={`${testId}-page-${i}`}
         >
@@ -78,11 +85,11 @@ export const Pagination: React.FC<PaginationProps> = ({
   return (
     <div className={styles.paginationContainer} data-testid={testId}>
       {renderTotal()}
-      
+
       <div className={styles.paginationControls}>
         {/* First Page */}
         <button
-          className={`${styles.pageButton} ${current === 1 ? styles.disabled : ''}`}
+          className={`${styles.pageButton} ${current === 1 ? styles.disabled : ""}`}
           onClick={() => onChange(1)}
           disabled={current === 1}
           data-testid={`${testId}-first`}
@@ -93,7 +100,7 @@ export const Pagination: React.FC<PaginationProps> = ({
 
         {/* Previous Page */}
         <button
-          className={`${styles.pageButton} ${current === 1 ? styles.disabled : ''}`}
+          className={`${styles.pageButton} ${current === 1 ? styles.disabled : ""}`}
           onClick={() => onChange(current - 1)}
           disabled={current === 1}
           data-testid={`${testId}-previous`}
@@ -104,13 +111,11 @@ export const Pagination: React.FC<PaginationProps> = ({
         </button>
 
         {/* Page Numbers */}
-        <div className={styles.pageNumbers}>
-          {renderPageNumbers()}
-        </div>
+        <div className={styles.pageNumbers}>{renderPageNumbers()}</div>
 
         {/* Next Page */}
         <button
-          className={`${styles.pageButton} ${current === totalPages ? styles.disabled : ''}`}
+          className={`${styles.pageButton} ${current === totalPages ? styles.disabled : ""}`}
           onClick={() => onChange(current + 1)}
           disabled={current === totalPages}
           data-testid={`${testId}-next`}
@@ -122,7 +127,7 @@ export const Pagination: React.FC<PaginationProps> = ({
 
         {/* Last Page */}
         <button
-          className={`${styles.pageButton} ${current === totalPages ? styles.disabled : ''}`}
+          className={`${styles.pageButton} ${current === totalPages ? styles.disabled : ""}`}
           onClick={() => onChange(totalPages)}
           disabled={current === totalPages}
           data-testid={`${testId}-last`}
@@ -141,7 +146,7 @@ export const Pagination: React.FC<PaginationProps> = ({
             className={styles.pageSizeSelect}
             data-testid={`${testId}-page-size`}
           >
-            {[10, 25, 50, 100].map(size => (
+            {[10, 25, 50, 100].map((size) => (
               <option key={size} value={size}>
                 {size} / page
               </option>
@@ -160,11 +165,11 @@ export const Pagination: React.FC<PaginationProps> = ({
             max={totalPages}
             className={styles.jumpInput}
             onKeyPress={(e) => {
-              if (e.key === 'Enter') {
+              if (e.key === "Enter") {
                 const page = parseInt((e.target as HTMLInputElement).value);
                 if (page >= 1 && page <= totalPages) {
                   onChange(page);
-                  (e.target as HTMLInputElement).value = '';
+                  (e.target as HTMLInputElement).value = "";
                 }
               }
             }}

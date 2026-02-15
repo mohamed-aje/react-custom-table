@@ -1,9 +1,12 @@
 import { jsxs, jsx } from 'react/jsx-runtime';
-import { useState, useMemo, useCallback, useEffect } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { MdFirstPage, MdNavigateBefore, MdNavigateNext, MdLastPage, MdCheck, MdClose, MdRefresh, MdClear, MdFileDownload, MdFilterList, MdCheckBox, MdIndeterminateCheckBox, MdCheckBoxOutlineBlank, MdUnfoldMore, MdArrowUpward, MdArrowDownward, MdContentCopy } from 'react-icons/md';
 import { Tooltip } from 'react-tooltip';
 import { FixedSizeList } from 'react-window';
 
+function _OverloadYield(e, d) {
+  this.v = e, this.k = d;
+}
 function _arrayLikeToArray(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
@@ -36,7 +39,7 @@ function _asyncToGenerator(n) {
       function _throw(n) {
         asyncGeneratorStep(a, r, o, _next, _throw, "throw", n);
       }
-      _next(undefined);
+      _next(void 0);
     });
   };
 }
@@ -170,306 +173,178 @@ function _objectWithoutPropertiesLoose(r, e) {
   }
   return t;
 }
-function _regeneratorRuntime() {
-  _regeneratorRuntime = function () {
-    return e;
-  };
-  var t,
-    e = {},
-    r = Object.prototype,
-    n = r.hasOwnProperty,
-    o = Object.defineProperty || function (t, e, r) {
-      t[e] = r.value;
-    },
-    i = "function" == typeof Symbol ? Symbol : {},
-    a = i.iterator || "@@iterator",
-    c = i.asyncIterator || "@@asyncIterator",
-    u = i.toStringTag || "@@toStringTag";
-  function define(t, e, r) {
-    return Object.defineProperty(t, e, {
-      value: r,
-      enumerable: true,
-      configurable: true,
-      writable: true
-    }), t[e];
-  }
-  try {
-    define({}, "");
-  } catch (t) {
-    define = function (t, e, r) {
-      return t[e] = r;
-    };
-  }
-  function wrap(t, e, r, n) {
-    var i = e && e.prototype instanceof Generator ? e : Generator,
-      a = Object.create(i.prototype),
-      c = new Context(n || []);
-    return o(a, "_invoke", {
-      value: makeInvokeMethod(t, r, c)
-    }), a;
-  }
-  function tryCatch(t, e, r) {
-    try {
-      return {
-        type: "normal",
-        arg: t.call(e, r)
+function _regenerator() {
+  /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */
+  var e,
+    t,
+    r = "function" == typeof Symbol ? Symbol : {},
+    n = r.iterator || "@@iterator",
+    o = r.toStringTag || "@@toStringTag";
+  function i(r, n, o, i) {
+    var c = n && n.prototype instanceof Generator ? n : Generator,
+      u = Object.create(c.prototype);
+    return _regeneratorDefine(u, "_invoke", function (r, n, o) {
+      var i,
+        c,
+        u,
+        f = 0,
+        p = o || [],
+        y = false,
+        G = {
+          p: 0,
+          n: 0,
+          v: e,
+          a: d,
+          f: d.bind(e, 4),
+          d: function (t, r) {
+            return i = t, c = 0, u = e, G.n = r, a;
+          }
+        };
+      function d(r, n) {
+        for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) {
+          var o,
+            i = p[t],
+            d = G.p,
+            l = i[2];
+          r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0));
+        }
+        if (o || r > 1) return a;
+        throw y = true, n;
+      }
+      return function (o, p, l) {
+        if (f > 1) throw TypeError("Generator is already running");
+        for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) {
+          i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u);
+          try {
+            if (f = 2, i) {
+              if (c || (o = "next"), t = i[o]) {
+                if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object");
+                if (!t.done) return t;
+                u = t.value, c < 2 && (c = 0);
+              } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1);
+              i = e;
+            } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break;
+          } catch (t) {
+            i = e, c = 1, u = t;
+          } finally {
+            f = 1;
+          }
+        }
+        return {
+          value: t,
+          done: y
+        };
       };
-    } catch (t) {
-      return {
-        type: "throw",
-        arg: t
-      };
-    }
+    }(r, o, i), true), u;
   }
-  e.wrap = wrap;
-  var h = "suspendedStart",
-    l = "suspendedYield",
-    f = "executing",
-    s = "completed",
-    y = {};
+  var a = {};
   function Generator() {}
   function GeneratorFunction() {}
   function GeneratorFunctionPrototype() {}
-  var p = {};
-  define(p, a, function () {
+  t = Object.getPrototypeOf;
+  var c = [][n] ? t(t([][n]())) : (_regeneratorDefine(t = {}, n, function () {
+      return this;
+    }), t),
+    u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c);
+  function f(e) {
+    return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e;
+  }
+  return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine(u), _regeneratorDefine(u, o, "Generator"), _regeneratorDefine(u, n, function () {
     return this;
+  }), _regeneratorDefine(u, "toString", function () {
+    return "[object Generator]";
+  }), (_regenerator = function () {
+    return {
+      w: i,
+      m: f
+    };
+  })();
+}
+function _regeneratorAsync(n, e, r, t, o) {
+  var a = _regeneratorAsyncGen(n, e, r, t, o);
+  return a.next().then(function (n) {
+    return n.done ? n.value : a.next();
   });
-  var d = Object.getPrototypeOf,
-    v = d && d(d(values([])));
-  v && v !== r && n.call(v, a) && (p = v);
-  var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p);
-  function defineIteratorMethods(t) {
-    ["next", "throw", "return"].forEach(function (e) {
-      define(t, e, function (t) {
-        return this._invoke(e, t);
+}
+function _regeneratorAsyncGen(r, e, t, o, n) {
+  return new _regeneratorAsyncIterator(_regenerator().w(r, e, t, o), n || Promise);
+}
+function _regeneratorAsyncIterator(t, e) {
+  function n(r, o, i, f) {
+    try {
+      var c = t[r](o),
+        u = c.value;
+      return u instanceof _OverloadYield ? e.resolve(u.v).then(function (t) {
+        n("next", t, i, f);
+      }, function (t) {
+        n("throw", t, i, f);
+      }) : e.resolve(u).then(function (t) {
+        c.value = t, i(c);
+      }, function (t) {
+        return n("throw", t, i, f);
       });
-    });
-  }
-  function AsyncIterator(t, e) {
-    function invoke(r, o, i, a) {
-      var c = tryCatch(t[r], t, o);
-      if ("throw" !== c.type) {
-        var u = c.arg,
-          h = u.value;
-        return h && "object" == typeof h && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) {
-          invoke("next", t, i, a);
-        }, function (t) {
-          invoke("throw", t, i, a);
-        }) : e.resolve(h).then(function (t) {
-          u.value = t, i(u);
-        }, function (t) {
-          return invoke("throw", t, i, a);
-        });
-      }
-      a(c.arg);
+    } catch (t) {
+      f(t);
     }
-    var r;
-    o(this, "_invoke", {
-      value: function (t, n) {
-        function callInvokeWithMethodAndArg() {
-          return new e(function (e, r) {
-            invoke(t, n, e, r);
-          });
-        }
-        return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg();
-      }
-    });
   }
-  function makeInvokeMethod(e, r, n) {
-    var o = h;
-    return function (i, a) {
-      if (o === f) throw Error("Generator is already running");
-      if (o === s) {
-        if ("throw" === i) throw a;
-        return {
-          value: t,
-          done: true
+  var r;
+  this.next || (_regeneratorDefine(_regeneratorAsyncIterator.prototype), _regeneratorDefine(_regeneratorAsyncIterator.prototype, "function" == typeof Symbol && Symbol.asyncIterator || "@asyncIterator", function () {
+    return this;
+  })), _regeneratorDefine(this, "_invoke", function (t, o, i) {
+    function f() {
+      return new e(function (e, r) {
+        n(t, i, e, r);
+      });
+    }
+    return r = r ? r.then(f, f) : f();
+  }, true);
+}
+function _regeneratorDefine(e, r, n, t) {
+  var i = Object.defineProperty;
+  try {
+    i({}, "", {});
+  } catch (e) {
+    i = 0;
+  }
+  _regeneratorDefine = function (e, r, n, t) {
+    function o(r, n) {
+      _regeneratorDefine(e, r, function (e) {
+        return this._invoke(r, n, e);
+      });
+    }
+    r ? i ? i(e, r, {
+      value: n,
+      enumerable: !t,
+      configurable: !t,
+      writable: !t
+    }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2));
+  }, _regeneratorDefine(e, r, n, t);
+}
+function _regeneratorKeys(e) {
+  var n = Object(e),
+    r = [];
+  for (var t in n) r.unshift(t);
+  return function e() {
+    for (; r.length;) if ((t = r.pop()) in n) return e.value = t, e.done = false, e;
+    return e.done = true, e;
+  };
+}
+function _regeneratorValues(e) {
+  if (null != e) {
+    var t = e["function" == typeof Symbol && Symbol.iterator || "@@iterator"],
+      r = 0;
+    if (t) return t.call(e);
+    if ("function" == typeof e.next) return e;
+    if (!isNaN(e.length)) return {
+      next: function () {
+        return e && r >= e.length && (e = void 0), {
+          value: e && e[r++],
+          done: !e
         };
       }
-      for (n.method = i, n.arg = a;;) {
-        var c = n.delegate;
-        if (c) {
-          var u = maybeInvokeDelegate(c, n);
-          if (u) {
-            if (u === y) continue;
-            return u;
-          }
-        }
-        if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) {
-          if (o === h) throw o = s, n.arg;
-          n.dispatchException(n.arg);
-        } else "return" === n.method && n.abrupt("return", n.arg);
-        o = f;
-        var p = tryCatch(e, r, n);
-        if ("normal" === p.type) {
-          if (o = n.done ? s : l, p.arg === y) continue;
-          return {
-            value: p.arg,
-            done: n.done
-          };
-        }
-        "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg);
-      }
     };
   }
-  function maybeInvokeDelegate(e, r) {
-    var n = r.method,
-      o = e.iterator[n];
-    if (o === t) return r.delegate = null, "throw" === n && e.iterator.return && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y;
-    var i = tryCatch(o, e.iterator, r.arg);
-    if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y;
-    var a = i.arg;
-    return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y);
-  }
-  function pushTryEntry(t) {
-    var e = {
-      tryLoc: t[0]
-    };
-    1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e);
-  }
-  function resetTryEntry(t) {
-    var e = t.completion || {};
-    e.type = "normal", delete e.arg, t.completion = e;
-  }
-  function Context(t) {
-    this.tryEntries = [{
-      tryLoc: "root"
-    }], t.forEach(pushTryEntry, this), this.reset(true);
-  }
-  function values(e) {
-    if (e || "" === e) {
-      var r = e[a];
-      if (r) return r.call(e);
-      if ("function" == typeof e.next) return e;
-      if (!isNaN(e.length)) {
-        var o = -1,
-          i = function next() {
-            for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = false, next;
-            return next.value = t, next.done = true, next;
-          };
-        return i.next = i;
-      }
-    }
-    throw new TypeError(typeof e + " is not iterable");
-  }
-  return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", {
-    value: GeneratorFunctionPrototype,
-    configurable: true
-  }), o(GeneratorFunctionPrototype, "constructor", {
-    value: GeneratorFunction,
-    configurable: true
-  }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) {
-    var e = "function" == typeof t && t.constructor;
-    return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name));
-  }, e.mark = function (t) {
-    return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t;
-  }, e.awrap = function (t) {
-    return {
-      __await: t
-    };
-  }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () {
-    return this;
-  }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) {
-    undefined === i && (i = Promise);
-    var a = new AsyncIterator(wrap(t, r, n, o), i);
-    return e.isGeneratorFunction(r) ? a : a.next().then(function (t) {
-      return t.done ? t.value : a.next();
-    });
-  }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () {
-    return this;
-  }), define(g, "toString", function () {
-    return "[object Generator]";
-  }), e.keys = function (t) {
-    var e = Object(t),
-      r = [];
-    for (var n in e) r.push(n);
-    return r.reverse(), function next() {
-      for (; r.length;) {
-        var t = r.pop();
-        if (t in e) return next.value = t, next.done = false, next;
-      }
-      return next.done = true, next;
-    };
-  }, e.values = values, Context.prototype = {
-    constructor: Context,
-    reset: function (e) {
-      if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = false, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t);
-    },
-    stop: function () {
-      this.done = true;
-      var t = this.tryEntries[0].completion;
-      if ("throw" === t.type) throw t.arg;
-      return this.rval;
-    },
-    dispatchException: function (e) {
-      if (this.done) throw e;
-      var r = this;
-      function handle(n, o) {
-        return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o;
-      }
-      for (var o = this.tryEntries.length - 1; o >= 0; --o) {
-        var i = this.tryEntries[o],
-          a = i.completion;
-        if ("root" === i.tryLoc) return handle("end");
-        if (i.tryLoc <= this.prev) {
-          var c = n.call(i, "catchLoc"),
-            u = n.call(i, "finallyLoc");
-          if (c && u) {
-            if (this.prev < i.catchLoc) return handle(i.catchLoc, true);
-            if (this.prev < i.finallyLoc) return handle(i.finallyLoc);
-          } else if (c) {
-            if (this.prev < i.catchLoc) return handle(i.catchLoc, true);
-          } else {
-            if (!u) throw Error("try statement without catch or finally");
-            if (this.prev < i.finallyLoc) return handle(i.finallyLoc);
-          }
-        }
-      }
-    },
-    abrupt: function (t, e) {
-      for (var r = this.tryEntries.length - 1; r >= 0; --r) {
-        var o = this.tryEntries[r];
-        if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) {
-          var i = o;
-          break;
-        }
-      }
-      i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null);
-      var a = i ? i.completion : {};
-      return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a);
-    },
-    complete: function (t, e) {
-      if ("throw" === t.type) throw t.arg;
-      return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y;
-    },
-    finish: function (t) {
-      for (var e = this.tryEntries.length - 1; e >= 0; --e) {
-        var r = this.tryEntries[e];
-        if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y;
-      }
-    },
-    catch: function (t) {
-      for (var e = this.tryEntries.length - 1; e >= 0; --e) {
-        var r = this.tryEntries[e];
-        if (r.tryLoc === t) {
-          var n = r.completion;
-          if ("throw" === n.type) {
-            var o = n.arg;
-            resetTryEntry(r);
-          }
-          return o;
-        }
-      }
-      throw Error("illegal catch attempt");
-    },
-    delegateYield: function (e, r, n) {
-      return this.delegate = {
-        iterator: values(e),
-        resultName: r,
-        nextLoc: n
-      }, "next" === this.method && (this.arg = t), y;
-    }
-  }, e;
+  throw new TypeError(typeof e + " is not iterable");
 }
 function _slicedToArray(r, e) {
   return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
@@ -480,8 +355,8 @@ function _toConsumableArray(r) {
 function _toPrimitive(t, r) {
   if ("object" != typeof t || !t) return t;
   var e = t[Symbol.toPrimitive];
-  if (undefined !== e) {
-    var i = e.call(t, r || "default");
+  if (void 0 !== e) {
+    var i = e.call(t, r);
     if ("object" != typeof i) return i;
     throw new TypeError("@@toPrimitive must return a primitive value.");
   }
@@ -495,53 +370,121 @@ function _unsupportedIterableToArray(r, a) {
   if (r) {
     if ("string" == typeof r) return _arrayLikeToArray(r, a);
     var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : undefined;
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
   }
+}
+function _regeneratorRuntime() {
+
+  var r = _regenerator(),
+    e = r.m(_regeneratorRuntime),
+    t = (Object.getPrototypeOf ? Object.getPrototypeOf(e) : e.__proto__).constructor;
+  function n(r) {
+    var e = "function" == typeof r && r.constructor;
+    return !!e && (e === t || "GeneratorFunction" === (e.displayName || e.name));
+  }
+  var o = {
+    throw: 1,
+    return: 2,
+    break: 3,
+    continue: 3
+  };
+  function a(r) {
+    var e, t;
+    return function (n) {
+      e || (e = {
+        stop: function () {
+          return t(n.a, 2);
+        },
+        catch: function () {
+          return n.v;
+        },
+        abrupt: function (r, e) {
+          return t(n.a, o[r], e);
+        },
+        delegateYield: function (r, o, a) {
+          return e.resultName = o, t(n.d, _regeneratorValues(r), a);
+        },
+        finish: function (r) {
+          return t(n.f, r);
+        }
+      }, t = function (r, t, o) {
+        n.p = e.prev, n.n = e.next;
+        try {
+          return r(t, o);
+        } finally {
+          e.next = n.n;
+        }
+      }), e.resultName && (e[e.resultName] = n.v, e.resultName = void 0), e.sent = n.v, e.next = n.n;
+      try {
+        return r.call(this, e);
+      } finally {
+        n.p = e.prev, n.n = e.next;
+      }
+    };
+  }
+  return (_regeneratorRuntime = function () {
+    return {
+      wrap: function (e, t, n, o) {
+        return r.w(a(e), t, n, o && o.reverse());
+      },
+      isGeneratorFunction: n,
+      mark: r.m,
+      awrap: function (r, e) {
+        return new _OverloadYield(r, e);
+      },
+      AsyncIterator: _regeneratorAsyncIterator,
+      async: function (r, e, t, o, u) {
+        return (n(e) ? _regeneratorAsyncGen : _regeneratorAsync)(a(r), e, t, o, u);
+      },
+      keys: _regeneratorKeys,
+      values: _regeneratorValues
+    };
+  })();
 }
 
 /**
  * Default locale configuration
  */
 var defaultLocale = {
-  filterPlaceholder: 'Search...',
-  clearFilter: 'Clear',
-  noData: 'No data available',
-  noPermission: 'No permission to view this data',
-  loading: 'Loading...',
-  itemsPerPage: 'Items per page',
-  exportCSV: 'Export CSV',
-  copyTooltip: 'Click to copy',
-  copied: 'Copied!',
+  filterPlaceholder: "Search...",
+  clearFilter: "Clear",
+  noData: "No data available",
+  noPermission: "No permission to view this data",
+  loading: "Loading...",
+  itemsPerPage: "Items per page",
+  exportCSV: "Export CSV",
+  copyTooltip: "Click to copy",
+  copied: "Copied!",
   pagination: {
-    previous: 'Previous',
-    next: 'Next',
-    page: 'Page',
-    total: 'Total {total} items'
+    previous: "Previous",
+    next: "Next",
+    page: "Page",
+    total: "Total {total} items"
   },
   sort: {
-    sortAsc: 'Sort ascending',
-    sortDesc: 'Sort descending',
-    cancelSort: 'Cancel sort'
+    sortAsc: "Sort ascending",
+    sortDesc: "Sort descending",
+    cancelSort: "Cancel sort"
   },
   actions: {
-    view: 'View',
-    edit: 'Edit',
-    "delete": 'Delete',
-    resetPassword: 'Reset Password'
+    view: "View",
+    edit: "Edit",
+    "delete": "Delete",
+    resetPassword: "Reset Password"
   }
 };
 /**
  * Default theme configuration
  */
 var defaultTheme = {
-  primaryColor: '#3498db',
-  borderColor: '#e1e8ed',
-  headerBg: '#f8fafc',
-  rowHoverBg: '#f1f5f9',
-  selectedRowBg: '#e3f2fd',
+  primaryColor: "#3498db",
+  borderColor: "#e1e8ed",
+  headerBg: "#f8fafc",
+  rowHoverBg: "#f1f5f9",
+  selectedRowBg: "#e3f2fd",
   fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-  borderRadius: '8px',
-  boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+  borderRadius: "8px",
+  boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)"
 };
 
 /**
@@ -572,7 +515,7 @@ function useTableSort(data, initialSort) {
             if (aValue < bValue) comparison = -1;else if (aValue > bValue) comparison = 1;
           }
           if (comparison !== 0) {
-            return direction === 'asc' ? comparison : -comparison;
+            return direction === "asc" ? comparison : -comparison;
           }
         }
       } catch (err) {
@@ -593,9 +536,9 @@ function useTableSort(data, initialSort) {
         // Single column sort
         if (existingIndex >= 0) {
           var existing = prevConfig[existingIndex];
-          if (existing.direction === 'asc') {
+          if (existing.direction === "asc") {
             return [_objectSpread2(_objectSpread2({}, existing), {}, {
-              direction: 'desc'
+              direction: "desc"
             })];
           } else {
             return [];
@@ -603,7 +546,7 @@ function useTableSort(data, initialSort) {
         } else {
           return [{
             key: key,
-            direction: 'asc'
+            direction: "asc"
           }];
         }
       } else {
@@ -611,9 +554,9 @@ function useTableSort(data, initialSort) {
         var newConfig = _toConsumableArray(prevConfig);
         if (existingIndex >= 0) {
           var _existing = newConfig[existingIndex];
-          if (_existing.direction === 'asc') {
+          if (_existing.direction === "asc") {
             newConfig[existingIndex] = _objectSpread2(_objectSpread2({}, _existing), {}, {
-              direction: 'desc'
+              direction: "desc"
             });
           } else {
             newConfig.splice(existingIndex, 1);
@@ -621,7 +564,7 @@ function useTableSort(data, initialSort) {
         } else {
           newConfig.push({
             key: key,
-            direction: 'asc'
+            direction: "asc"
           });
         }
         return newConfig;
@@ -647,7 +590,7 @@ function useTableFilter(data, initialFilters) {
     _useState4 = _slicedToArray(_useState3, 2),
     filterConfig = _useState4[0],
     setFilterConfig = _useState4[1];
-  var _useState5 = useState(''),
+  var _useState5 = useState(""),
     _useState6 = _slicedToArray(_useState5, 2),
     globalSearchTerm = _useState6[0],
     setGlobalSearchTerm = _useState6[1];
@@ -667,13 +610,13 @@ function useTableFilter(data, initialFilters) {
           }
           var recordValue = getNestedValue(record, key);
           switch (type) {
-            case 'text':
+            case "text":
               return String(recordValue).toLowerCase().includes(String(value).toLowerCase());
-            case 'select':
+            case "select":
               return recordValue === value;
-            case 'number':
+            case "number":
               return Number(recordValue) === Number(value);
-            case 'dateRange':
+            case "dateRange":
               if (Array.isArray(value) && value.length === 2) {
                 var recordDate = new Date(recordValue);
                 var _value$map = value.map(function (d) {
@@ -703,7 +646,7 @@ function useTableFilter(data, initialFilters) {
     return filtered;
   }, [data, filterConfig, globalSearchTerm]);
   var handleFilter = useCallback(function (key, value) {
-    var type = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'text';
+    var type = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : "text";
     setFilterConfig(function (prevConfig) {
       var existingIndex = prevConfig.findIndex(function (config) {
         return config.key === key;
@@ -742,12 +685,12 @@ function useTableFilter(data, initialFilters) {
       });
     } else {
       setFilterConfig([]);
-      setGlobalSearchTerm('');
+      setGlobalSearchTerm("");
     }
   }, []);
   var clearAllFilters = useCallback(function () {
     setFilterConfig([]);
-    setGlobalSearchTerm('');
+    setGlobalSearchTerm("");
   }, []);
   return {
     filteredData: filteredData,
@@ -770,9 +713,9 @@ function useTablePagination(data) {
     current = _useState8[0],
     setCurrent = _useState8[1];
   var _useState9 = useState(initialPageSize),
-    _useState10 = _slicedToArray(_useState9, 2),
-    pageSize = _useState10[0],
-    setPageSize = _useState10[1];
+    _useState0 = _slicedToArray(_useState9, 2),
+    pageSize = _useState0[0],
+    setPageSize = _useState0[1];
   var paginatedData = useMemo(function () {
     var startIndex = (current - 1) * pageSize;
     return data.slice(startIndex, startIndex + pageSize);
@@ -809,14 +752,14 @@ function useTablePagination(data) {
  * Custom hook for table selection
  */
 function useTableSelection(data) {
-  var rowKey = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'id';
-  var type = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'checkbox';
-  var _useState11 = useState([]),
-    _useState12 = _slicedToArray(_useState11, 2),
-    selectedKeys = _useState12[0],
-    setSelectedKeys = _useState12[1];
+  var rowKey = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "id";
+  var type = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : "checkbox";
+  var _useState1 = useState([]),
+    _useState10 = _slicedToArray(_useState1, 2),
+    selectedKeys = _useState10[0],
+    setSelectedKeys = _useState10[1];
   var getRowKey = useCallback(function (record, index) {
-    return typeof rowKey === 'function' ? rowKey(record, index) : record[rowKey] || index;
+    return typeof rowKey === "function" ? rowKey(record, index) : record[rowKey] || index;
   }, [rowKey]);
   var selectedRows = useMemo(function () {
     return data.filter(function (record, index) {
@@ -826,7 +769,7 @@ function useTableSelection(data) {
   }, [data, selectedKeys, getRowKey]);
   var handleSelect = useCallback(function (record, index, selected) {
     var key = getRowKey(record, index);
-    if (type === 'radio') {
+    if (type === "radio") {
       setSelectedKeys(selected ? [key] : []);
     } else {
       setSelectedKeys(function (prev) {
@@ -837,7 +780,7 @@ function useTableSelection(data) {
     }
   }, [getRowKey, type]);
   var handleSelectAll = useCallback(function (selected) {
-    if (type === 'checkbox') {
+    if (type === "checkbox") {
       setSelectedKeys(selected ? data.map(function (record, index) {
         return getRowKey(record, index);
       }) : []);
@@ -872,18 +815,18 @@ function useTableSelection(data) {
  * Utility function to get nested object values
  */
 function getNestedValue(obj, path) {
-  return path.split('.').reduce(function (current, key) {
-    return current === null || current === undefined ? undefined : current[key];
+  return path.split(".").reduce(function (current, key) {
+    return current === null || current === void 0 ? void 0 : current[key];
   }, obj);
 }
 /**
  * Utility function to debounce function calls
  */
 function useDebounce(value, delay) {
-  var _useState13 = useState(value),
-    _useState14 = _slicedToArray(_useState13, 2),
-    debouncedValue = _useState14[0],
-    setDebouncedValue = _useState14[1];
+  var _useState11 = useState(value),
+    _useState12 = _slicedToArray(_useState11, 2),
+    debouncedValue = _useState12[0],
+    setDebouncedValue = _useState12[1];
   useEffect(function () {
     var handler = setTimeout(function () {
       setDebouncedValue(value);
@@ -898,7 +841,7 @@ function useDebounce(value, delay) {
  * Custom hook for localStorage persistence
  */
 function useLocalStorage(key, initialValue) {
-  var _useState15 = useState(function () {
+  var _useState13 = useState(function () {
       try {
         var item = window.localStorage.getItem(key);
         return item ? JSON.parse(item) : initialValue;
@@ -907,9 +850,9 @@ function useLocalStorage(key, initialValue) {
         return initialValue;
       }
     }),
-    _useState16 = _slicedToArray(_useState15, 2),
-    storedValue = _useState16[0],
-    setStoredValue = _useState16[1];
+    _useState14 = _slicedToArray(_useState13, 2),
+    storedValue = _useState14[0],
+    setStoredValue = _useState14[1];
   var setValue = useCallback(function (value) {
     try {
       var valueToStore = value instanceof Function ? value(storedValue) : value;
@@ -930,31 +873,31 @@ var exportUtils = {
    */
   toCSV: function toCSV(data, columns) {
     var headers = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : columns;
-    var csvHeaders = headers.join(',');
+    var csvHeaders = headers.join(",");
     var csvRows = data.map(function (row) {
       return columns.map(function (col) {
         var value = getNestedValue(row, col);
         // Escape commas and quotes in CSV
-        var stringValue = String(value !== null && value !== undefined ? value : '');
-        return stringValue.includes(',') || stringValue.includes('"') ? "\"".concat(stringValue.replace(/"/g, '""'), "\"") : stringValue;
-      }).join(',');
+        var stringValue = String(value !== null && value !== void 0 ? value : "");
+        return stringValue.includes(",") || stringValue.includes('"') ? "\"".concat(stringValue.replace(/"/g, '""'), "\"") : stringValue;
+      }).join(",");
     });
-    return [csvHeaders].concat(_toConsumableArray(csvRows)).join('\n');
+    return [csvHeaders].concat(_toConsumableArray(csvRows)).join("\n");
   },
   /**
    * Download CSV file
    */
   downloadCSV: function downloadCSV(csvContent) {
-    var filename = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'table-data.csv';
+    var filename = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "table-data.csv";
     var blob = new Blob([csvContent], {
-      type: 'text/csv;charset=utf-8;'
+      type: "text/csv;charset=utf-8;"
     });
-    var link = document.createElement('a');
+    var link = document.createElement("a");
     if (link.download !== undefined) {
       var url = URL.createObjectURL(blob);
-      link.setAttribute('href', url);
-      link.setAttribute('download', filename);
-      link.style.visibility = 'hidden';
+      link.setAttribute("href", url);
+      link.setAttribute("download", filename);
+      link.style.visibility = "hidden";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -973,19 +916,19 @@ var Pagination = function Pagination(_ref) {
     onChange = _ref.onChange,
     onPageSizeChange = _ref.onPageSizeChange,
     _ref$showSizeChanger = _ref.showSizeChanger,
-    showSizeChanger = _ref$showSizeChanger === undefined ? true : _ref$showSizeChanger,
+    showSizeChanger = _ref$showSizeChanger === void 0 ? true : _ref$showSizeChanger,
     _ref$showQuickJumper = _ref.showQuickJumper,
-    showQuickJumper = _ref$showQuickJumper === undefined ? false : _ref$showQuickJumper,
+    showQuickJumper = _ref$showQuickJumper === void 0 ? false : _ref$showQuickJumper,
     _ref$showTotal = _ref.showTotal,
-    showTotal = _ref$showTotal === undefined ? true : _ref$showTotal,
+    showTotal = _ref$showTotal === void 0 ? true : _ref$showTotal,
     locale = _ref.locale,
     _ref$testId = _ref.testId,
-    testId = _ref$testId === undefined ? 'pagination' : _ref$testId;
+    testId = _ref$testId === void 0 ? "pagination" : _ref$testId;
   var startIndex = (current - 1) * pageSize + 1;
   var endIndex = Math.min(current * pageSize, total);
   var renderTotal = function renderTotal() {
     if (showTotal === false) return null;
-    if (typeof showTotal === 'function') {
+    if (typeof showTotal === "function") {
       return showTotal(total, [startIndex, endIndex]);
     }
     return jsxs("span", {
@@ -1003,7 +946,7 @@ var Pagination = function Pagination(_ref) {
     }
     var _loop = function _loop(i) {
       pages.push(jsx("button", {
-        className: "".concat(styles$4.pageNumber, " ").concat(i === current ? styles$4.active : ''),
+        className: "".concat(styles$4.pageNumber, " ").concat(i === current ? styles$4.active : ""),
         onClick: function onClick() {
           return onChange(i);
         },
@@ -1023,7 +966,7 @@ var Pagination = function Pagination(_ref) {
     children: [renderTotal(), jsxs("div", {
       className: styles$4.paginationControls,
       children: [jsx("button", {
-        className: "".concat(styles$4.pageButton, " ").concat(current === 1 ? styles$4.disabled : ''),
+        className: "".concat(styles$4.pageButton, " ").concat(current === 1 ? styles$4.disabled : ""),
         onClick: function onClick() {
           return onChange(1);
         },
@@ -1032,7 +975,7 @@ var Pagination = function Pagination(_ref) {
         title: "First Page",
         children: jsx(MdFirstPage, {})
       }), jsxs("button", {
-        className: "".concat(styles$4.pageButton, " ").concat(current === 1 ? styles$4.disabled : ''),
+        className: "".concat(styles$4.pageButton, " ").concat(current === 1 ? styles$4.disabled : ""),
         onClick: function onClick() {
           return onChange(current - 1);
         },
@@ -1044,7 +987,7 @@ var Pagination = function Pagination(_ref) {
         className: styles$4.pageNumbers,
         children: renderPageNumbers()
       }), jsxs("button", {
-        className: "".concat(styles$4.pageButton, " ").concat(current === totalPages ? styles$4.disabled : ''),
+        className: "".concat(styles$4.pageButton, " ").concat(current === totalPages ? styles$4.disabled : ""),
         onClick: function onClick() {
           return onChange(current + 1);
         },
@@ -1053,7 +996,7 @@ var Pagination = function Pagination(_ref) {
         title: locale.pagination.next,
         children: [locale.pagination.next, jsx(MdNavigateNext, {})]
       }), jsx("button", {
-        className: "".concat(styles$4.pageButton, " ").concat(current === totalPages ? styles$4.disabled : ''),
+        className: "".concat(styles$4.pageButton, " ").concat(current === totalPages ? styles$4.disabled : ""),
         onClick: function onClick() {
           return onChange(totalPages);
         },
@@ -1088,11 +1031,11 @@ var Pagination = function Pagination(_ref) {
         max: totalPages,
         className: styles$4.jumpInput,
         onKeyPress: function onKeyPress(e) {
-          if (e.key === 'Enter') {
+          if (e.key === "Enter") {
             var page = parseInt(e.target.value);
             if (page >= 1 && page <= totalPages) {
               onChange(page);
-              e.target.value = '';
+              e.target.value = "";
             }
           }
         },
@@ -1102,7 +1045,7 @@ var Pagination = function Pagination(_ref) {
   });
 };
 
-var styles$3 = {"filterContainer":"ColumnFilter-module_filterContainer__PYTU9","filterContent":"ColumnFilter-module_filterContent__fQtAr","filterInput":"ColumnFilter-module_filterInput__6got7","filterSelect":"ColumnFilter-module_filterSelect__sI3-I","dateRangeContainer":"ColumnFilter-module_dateRangeContainer__V8fkt","dateInput":"ColumnFilter-module_dateInput__GNxBa","dateSeparator":"ColumnFilter-module_dateSeparator__OPhly","filterActions":"ColumnFilter-module_filterActions__iE-1n","applyButton":"ColumnFilter-module_applyButton__khQMi","clearButton":"ColumnFilter-module_clearButton__PwPnP","filterIcon":"ColumnFilter-module_filterIcon__9p3rY","filterIconActive":"ColumnFilter-module_filterIconActive__DBUgq"};
+var styles$3 = {"filterContainer":"ColumnFilter-module_filterContainer__PYTU9","filterContent":"ColumnFilter-module_filterContent__fQtAr","filterInput":"ColumnFilter-module_filterInput__6got7","filterSelect":"ColumnFilter-module_filterSelect__sI3-I","dateRangeContainer":"ColumnFilter-module_dateRangeContainer__V8fkt","dateInput":"ColumnFilter-module_dateInput__GNxBa","dateSeparator":"ColumnFilter-module_dateSeparator__OPhly","filterActions":"ColumnFilter-module_filterActions__iE-1n","applyButton":"ColumnFilter-module_applyButton__khQMi","clearButton":"ColumnFilter-module_clearButton__PwPnP"};
 
 var ColumnFilter = function ColumnFilter(_ref) {
   var column = _ref.column,
@@ -1110,16 +1053,16 @@ var ColumnFilter = function ColumnFilter(_ref) {
     onChange = _ref.onChange,
     onClear = _ref.onClear;
     _ref.locale;
-  var _useState = useState(value || ''),
+  var _useState = useState(value || ""),
     _useState2 = _slicedToArray(_useState, 2),
     localValue = _useState2[0],
     setLocalValue = _useState2[1];
-  var _useState3 = useState(Array.isArray(value) ? value : ['', '']),
+  var _useState3 = useState(Array.isArray(value) && value.length === 2 ? value : ["", ""]),
     _useState4 = _slicedToArray(_useState3, 2),
     dateRange = _useState4[0],
     setDateRange = _useState4[1];
   var handleApply = function handleApply() {
-    if (column.filterType === 'dateRange') {
+    if (column.filterType === "dateRange") {
       onChange(dateRange.every(function (date) {
         return date;
       }) ? dateRange : null);
@@ -1128,14 +1071,14 @@ var ColumnFilter = function ColumnFilter(_ref) {
     }
   };
   var handleClear = function handleClear() {
-    setLocalValue('');
-    setDateRange(['', '']);
+    setLocalValue("");
+    setDateRange(["", ""]);
     onClear();
   };
   var renderFilterInput = function renderFilterInput() {
     var _a;
     switch (column.filterType) {
-      case 'select':
+      case "select":
         return jsxs("select", {
           value: localValue,
           onChange: function onChange(e) {
@@ -1145,14 +1088,14 @@ var ColumnFilter = function ColumnFilter(_ref) {
           children: [jsx("option", {
             value: "",
             children: "All"
-          }), (_a = column.filterOptions) === null || _a === undefined ? undefined : _a.map(function (option) {
+          }), (_a = column.filterOptions) === null || _a === void 0 ? void 0 : _a.map(function (option) {
             return jsx("option", {
               value: option.value,
               children: option.label
             }, option.value);
           })]
         });
-      case 'number':
+      case "number":
         return jsx("input", {
           type: "number",
           value: localValue,
@@ -1162,7 +1105,7 @@ var ColumnFilter = function ColumnFilter(_ref) {
           placeholder: "Enter number...",
           className: styles$3.filterInput
         });
-      case 'dateRange':
+      case "dateRange":
         return jsxs("div", {
           className: styles$3.dateRangeContainer,
           children: [jsx("input", {
@@ -1209,12 +1152,16 @@ var ColumnFilter = function ColumnFilter(_ref) {
           onClick: handleApply,
           className: styles$3.applyButton,
           title: "Apply Filter",
-          children: jsx(MdCheck, {})
+          children: jsx(MdCheck, {
+            size: 18
+          })
         }), jsx("button", {
           onClick: handleClear,
           className: styles$3.clearButton,
           title: "Clear Filter",
-          children: jsx(MdClose, {})
+          children: jsx(MdClose, {
+            size: 18
+          })
         })]
       })]
     })
@@ -1227,18 +1174,18 @@ var MobileCard = function MobileCard(_ref) {
   var data = _ref.data,
     columns = _ref.columns,
     _ref$actions = _ref.actions,
-    actions = _ref$actions === undefined ? [] : _ref$actions,
+    actions = _ref$actions === void 0 ? [] : _ref$actions,
     selection = _ref.selection,
     locale = _ref.locale;
     _ref.theme;
     var onRowClick = _ref.onRowClick,
     _ref$testId = _ref.testId,
-    testId = _ref$testId === undefined ? 'mobile-card' : _ref$testId;
+    testId = _ref$testId === void 0 ? "mobile-card" : _ref$testId;
   var renderCardContent = function renderCardContent(record, index) {
     return jsxs("div", {
       className: styles$2.card,
       onClick: function onClick(e) {
-        return onRowClick === null || onRowClick === undefined ? undefined : onRowClick(record, index, e);
+        return onRowClick === null || onRowClick === void 0 ? void 0 : onRowClick(record, index, e);
       },
       "data-testid": "".concat(testId, "-item-").concat(index),
       children: [selection && jsx("div", {
@@ -1255,7 +1202,7 @@ var MobileCard = function MobileCard(_ref) {
         className: styles$2.cardBody,
         children: columns.map(function (column) {
           if (column.hidden) return null;
-          var value = column.dataIndex ? typeof column.dataIndex === 'function' ? column.dataIndex(record, index) : getNestedValue(record, column.dataIndex) : record[column.key];
+          var value = column.dataIndex ? typeof column.dataIndex === "function" ? column.dataIndex(record, index) : getNestedValue(record, column.dataIndex) : record[column.key];
           return jsxs("div", {
             className: styles$2.cardField,
             children: [jsxs("span", {
@@ -1263,7 +1210,7 @@ var MobileCard = function MobileCard(_ref) {
               children: [column.title, ":"]
             }), jsx("span", {
               className: styles$2.cardValue,
-              children: column.render ? column.render(value, record, index) : String(value || '')
+              children: column.render ? column.render(value, record, index) : String(value || "")
             })]
           }, column.key);
         })
@@ -1271,12 +1218,12 @@ var MobileCard = function MobileCard(_ref) {
         className: styles$2.cardActions,
         children: actions.map(function (action) {
           return jsxs("button", {
-            className: "".concat(styles$2.cardActionButton, " ").concat(styles$2["cardActionButton".concat(action.type || 'default')]),
+            className: "".concat(styles$2.cardActionButton, " ").concat(styles$2["cardActionButton".concat(action.type || "default")]),
             onClick: function onClick(e) {
               e.stopPropagation();
               action.onClick(record, index);
             },
-            disabled: typeof action.disabled === 'function' ? action.disabled(record, index) : action.disabled,
+            disabled: typeof action.disabled === "function" ? action.disabled(record, index) : action.disabled,
             title: action.tooltip,
             children: [action.icon, jsx("span", {
               children: action.label
@@ -1315,14 +1262,14 @@ var Row = function Row(_ref) {
     style: style,
     className: styles$1.virtualRow,
     children: columns.map(function (column) {
-      var value = column.dataIndex ? typeof column.dataIndex === 'function' ? column.dataIndex(record, index) : getNestedValue(record, column.dataIndex) : record[column.key];
+      var value = column.dataIndex ? typeof column.dataIndex === "function" ? column.dataIndex(record, index) : getNestedValue(record, column.dataIndex) : record[column.key];
       return jsx("div", {
         className: styles$1.virtualCell,
         style: {
-          width: column.width || 'auto',
-          textAlign: column.align || 'left'
+          width: column.width || "auto",
+          textAlign: column.align || "left"
         },
-        children: column.render ? column.render(value, record, index) : String(value || '')
+        children: column.render ? column.render(value, record, index) : String(value || "")
       }, column.key);
     })
   });
@@ -1335,7 +1282,7 @@ var VirtualizedTable = function VirtualizedTable(_ref2) {
     locale = _ref2.locale;
     _ref2.theme;
     var _ref2$testId = _ref2.testId,
-    testId = _ref2$testId === undefined ? 'virtualized-table' : _ref2$testId;
+    testId = _ref2$testId === void 0 ? "virtualized-table" : _ref2$testId;
   var itemData = useMemo(function () {
     return {
       items: data,
@@ -1362,14 +1309,15 @@ var VirtualizedTable = function VirtualizedTable(_ref2) {
         return jsx("div", {
           className: styles$1.virtualHeaderCell,
           style: {
-            width: column.width || 'auto',
-            textAlign: column.align || 'left'
+            width: column.width || "auto",
+            textAlign: column.align || "left"
           },
           children: column.title
         }, column.key);
       })
     }), jsx(FixedSizeList, {
       height: height,
+      width: "100%",
       itemCount: data.length,
       itemSize: rowHeight,
       itemData: itemData,
@@ -1379,73 +1327,65 @@ var VirtualizedTable = function VirtualizedTable(_ref2) {
   });
 };
 
-var styles = {"tableContainer":"Table-module_tableContainer__Gf0Qf","tableHeader":"Table-module_tableHeader__fbcw4","tableTitle":"Table-module_tableTitle__y3Qhu","tableControls":"Table-module_tableControls__mVIOU","globalSearch":"Table-module_globalSearch__4tDAx","searchInput":"Table-module_searchInput__WLr2q","clearSearchButton":"Table-module_clearSearchButton__l3SKK","clearFiltersButton":"Table-module_clearFiltersButton__Hsl9a","exportButton":"Table-module_exportButton__UzjQC","recordSummaryWrapper":"Table-module_recordSummaryWrapper__1qLNb","recordSummary":"Table-module_recordSummary__t-SrI","itemsPerPageContainer":"Table-module_itemsPerPageContainer__KD-Fx","itemsPerPageLabel":"Table-module_itemsPerPageLabel__XWVXu","tableWrapper":"Table-module_tableWrapper__WneDh","table":"Table-module_table__5TBGM","stickyHeader":"Table-module_stickyHeader__sMsY1","headerContent":"Table-module_headerContent__XcZcG","headerTitle":"Table-module_headerTitle__KGNPP","sortIcon":"Table-module_sortIcon__jXcZl","sortIconActive":"Table-module_sortIconActive__aG6Fm","filterIcon":"Table-module_filterIcon__VJsZq","filterIconActive":"Table-module_filterIconActive__-r8-k","tableRow":"Table-module_tableRow__EhQU9","selectedRow":"Table-module_selectedRow__y-4M9","tableCell":"Table-module_tableCell__H-Q5E","copyableCell":"Table-module_copyableCell__qx7s3","copyableContent":"Table-module_copyableContent__UegFX","copyIcon":"Table-module_copyIcon__OKgsx","checkboxContainer":"Table-module_checkboxContainer__9W80K","checkbox":"Table-module_checkbox__uB8f0","disabled":"Table-module_disabled__dHuoo","actionsContainer":"Table-module_actionsContainer__qd3Qj","actionButton":"Table-module_actionButton__gBF0x","actionButtonprimary":"Table-module_actionButtonprimary__YMSZW","actionButtondanger":"Table-module_actionButtondanger__0EQrj","actionButtonlink":"Table-module_actionButtonlink__65ltf","stickyColumn":"Table-module_stickyColumn__sTdbA","emptyState":"Table-module_emptyState__E2nSH","emptyStateContent":"Table-module_emptyStateContent__brD2H","emptyStateIcon":"Table-module_emptyStateIcon__2NNB-","loadingContainer":"Table-module_loadingContainer__WazmT","loadingSpinner":"Table-module_loadingSpinner__5xHS3","spinner":"Table-module_spinner__KKiox","spin":"Table-module_spin__VBj3g","noPermission":"Table-module_noPermission__8Zv5E","tableInfo":"Table-module_tableInfo__S62Aj","paginationContainer":"Table-module_paginationContainer__mjDju","pagination":"Table-module_pagination__MZurs","active":"Table-module_active__etioB","paginationLink":"Table-module_paginationLink__w5e4s","paginationDisabled":"Table-module_paginationDisabled__2200t","disabledPagination":"Table-module_disabledPagination__fIeBb","warn":"Table-module_warn__rebJm","infoSection":"Table-module_infoSection__ALjGg","flightName":"Table-module_flightName__GxnBT","carrier":"Table-module_carrier__ITOGN","flightDetail":"Table-module_flightDetail__w7tVX","exportContainer":"Table-module_exportContainer__Mhvbf","title":"Table-module_title__CyT9-","columnHeader":"Table-module_columnHeader__E-0hn","editIcon":"Table-module_editIcon__HbrGj"};
+var styles = {"tableContainer":"Table-module_tableContainer__Gf0Qf","containerHeader":"Table-module_containerHeader__fXnk9","tableTitle":"Table-module_tableTitle__y3Qhu","tableControls":"Table-module_tableControls__mVIOU","globalSearch":"Table-module_globalSearch__4tDAx","searchInput":"Table-module_searchInput__WLr2q","clearSearchButton":"Table-module_clearSearchButton__l3SKK","clearFiltersButton":"Table-module_clearFiltersButton__Hsl9a","exportButton":"Table-module_exportButton__UzjQC","recordSummaryWrapper":"Table-module_recordSummaryWrapper__1qLNb","recordSummary":"Table-module_recordSummary__t-SrI","itemsPerPageContainer":"Table-module_itemsPerPageContainer__KD-Fx","itemsPerPageLabel":"Table-module_itemsPerPageLabel__XWVXu","tableWrapper":"Table-module_tableWrapper__WneDh","table":"Table-module_table__5TBGM","stickyHeader":"Table-module_stickyHeader__sMsY1","tableHeader":"Table-module_tableHeader__fbcw4","headerContent":"Table-module_headerContent__XcZcG","headerTitle":"Table-module_headerTitle__KGNPP","sortIcon":"Table-module_sortIcon__jXcZl","sortIconActive":"Table-module_sortIconActive__aG6Fm","filterIcon":"Table-module_filterIcon__VJsZq","filterIconActive":"Table-module_filterIconActive__-r8-k","tableRow":"Table-module_tableRow__EhQU9","selectedRow":"Table-module_selectedRow__y-4M9","tableCell":"Table-module_tableCell__H-Q5E","copyableCell":"Table-module_copyableCell__qx7s3","copyableContent":"Table-module_copyableContent__UegFX","copyIcon":"Table-module_copyIcon__OKgsx","checkboxContainer":"Table-module_checkboxContainer__9W80K","checkbox":"Table-module_checkbox__uB8f0","disabled":"Table-module_disabled__dHuoo","actionsContainer":"Table-module_actionsContainer__qd3Qj","actionButton":"Table-module_actionButton__gBF0x","actionButtonprimary":"Table-module_actionButtonprimary__YMSZW","actionButtondanger":"Table-module_actionButtondanger__0EQrj","actionButtonlink":"Table-module_actionButtonlink__65ltf","stickyColumn":"Table-module_stickyColumn__sTdbA","emptyState":"Table-module_emptyState__E2nSH","emptyStateContent":"Table-module_emptyStateContent__brD2H","emptyStateIcon":"Table-module_emptyStateIcon__2NNB-","loadingContainer":"Table-module_loadingContainer__WazmT","loadingSpinner":"Table-module_loadingSpinner__5xHS3","spinner":"Table-module_spinner__KKiox","spin":"Table-module_spin__VBj3g","noPermission":"Table-module_noPermission__8Zv5E","tableInfo":"Table-module_tableInfo__S62Aj","paginationContainer":"Table-module_paginationContainer__mjDju","pagination":"Table-module_pagination__MZurs","active":"Table-module_active__etioB","paginationLink":"Table-module_paginationLink__w5e4s","paginationDisabled":"Table-module_paginationDisabled__2200t","disabledPagination":"Table-module_disabledPagination__fIeBb","warn":"Table-module_warn__rebJm","infoSection":"Table-module_infoSection__ALjGg","flightName":"Table-module_flightName__GxnBT","carrier":"Table-module_carrier__ITOGN","flightDetail":"Table-module_flightDetail__w7tVX","exportContainer":"Table-module_exportContainer__Mhvbf","title":"Table-module_title__CyT9-","columnHeader":"Table-module_columnHeader__E-0hn","editIcon":"Table-module_editIcon__HbrGj"};
 
 var _excluded = ["columns", "data", "title", "loading", "loadingComponent", "pagination", "sortConfig", "multiSort", "filterConfig", "globalSearch", "searchPlaceholder", "actions", "rowSelection", "rowKey", "rowClassName", "rowStyle", "tableStyle", "containerStyle", "theme", "locale", "exportConfig", "virtualization", "responsive", "mobileCardView", "stickyHeader", "stickyColumns", "resizable", "reorderable", "emptyState", "permissions", "onSort", "onFilter", "onPaginationChange", "onRowClick", "onRowDoubleClick", "onRowContextMenu", "onColumnResize", "onColumnReorder", "onExport", "aria-label", "aria-describedby", "data-testid"];
 function Table(_ref) {
   var columns = _ref.columns,
     _ref$data = _ref.data,
-    data = _ref$data === undefined ? [] : _ref$data,
+    data = _ref$data === void 0 ? [] : _ref$data,
     title = _ref.title,
     _ref$loading = _ref.loading,
-    loading = _ref$loading === undefined ? false : _ref$loading,
+    loading = _ref$loading === void 0 ? false : _ref$loading,
     loadingComponent = _ref.loadingComponent,
     _ref$pagination = _ref.pagination,
-    pagination = _ref$pagination === undefined ? {
+    pagination = _ref$pagination === void 0 ? {
       pageSize: 10,
-      current: 1,
       showSizeChanger: true
     } : _ref$pagination,
     _ref$sortConfig = _ref.sortConfig,
-    initialSortConfig = _ref$sortConfig === undefined ? [] : _ref$sortConfig,
+    initialSortConfig = _ref$sortConfig === void 0 ? [] : _ref$sortConfig,
     _ref$multiSort = _ref.multiSort,
-    multiSort = _ref$multiSort === undefined ? false : _ref$multiSort,
+    multiSort = _ref$multiSort === void 0 ? false : _ref$multiSort,
     _ref$filterConfig = _ref.filterConfig,
-    initialFilterConfig = _ref$filterConfig === undefined ? [] : _ref$filterConfig,
+    initialFilterConfig = _ref$filterConfig === void 0 ? [] : _ref$filterConfig,
     _ref$globalSearch = _ref.globalSearch,
-    globalSearch = _ref$globalSearch === undefined ? true : _ref$globalSearch,
+    globalSearch = _ref$globalSearch === void 0 ? true : _ref$globalSearch,
     searchPlaceholder = _ref.searchPlaceholder,
     _ref$actions = _ref.actions,
-    actions = _ref$actions === undefined ? [] : _ref$actions,
+    actions = _ref$actions === void 0 ? [] : _ref$actions,
     rowSelection = _ref.rowSelection,
     _ref$rowKey = _ref.rowKey,
-    rowKey = _ref$rowKey === undefined ? 'id' : _ref$rowKey,
+    rowKey = _ref$rowKey === void 0 ? "id" : _ref$rowKey,
     rowClassName = _ref.rowClassName,
     rowStyle = _ref.rowStyle,
     tableStyle = _ref.tableStyle,
     containerStyle = _ref.containerStyle,
     _ref$theme = _ref.theme,
-    theme = _ref$theme === undefined ? {} : _ref$theme,
+    theme = _ref$theme === void 0 ? {} : _ref$theme,
     _ref$locale = _ref.locale,
-    locale = _ref$locale === undefined ? {} : _ref$locale,
+    locale = _ref$locale === void 0 ? {} : _ref$locale,
     exportConfig = _ref.exportConfig,
     _ref$virtualization = _ref.virtualization,
-    virtualization = _ref$virtualization === undefined ? {
+    virtualization = _ref$virtualization === void 0 ? {
       enabled: false,
       threshold: 1000
     } : _ref$virtualization,
     _ref$responsive = _ref.responsive,
-    responsive = _ref$responsive === undefined ? {
-      xs: 576,
-      sm: 768,
-      md: 992,
-      lg: 1200,
-      xl: 1400
-    } : _ref$responsive,
+    responsive = _ref$responsive === void 0 ? {
+      sm: 768} : _ref$responsive,
     _ref$mobileCardView = _ref.mobileCardView,
-    mobileCardView = _ref$mobileCardView === undefined ? true : _ref$mobileCardView,
+    mobileCardView = _ref$mobileCardView === void 0 ? true : _ref$mobileCardView,
     _ref$stickyHeader = _ref.stickyHeader,
-    stickyHeader = _ref$stickyHeader === undefined ? false : _ref$stickyHeader;
+    stickyHeader = _ref$stickyHeader === void 0 ? false : _ref$stickyHeader;
     _ref.stickyColumns;
     _ref.resizable;
     var _ref$reorderable = _ref.reorderable,
-    reorderable = _ref$reorderable === undefined ? false : _ref$reorderable,
+    reorderable = _ref$reorderable === void 0 ? false : _ref$reorderable,
     emptyState = _ref.emptyState,
     _ref$permissions = _ref.permissions,
-    permissions = _ref$permissions === undefined ? {
+    permissions = _ref$permissions === void 0 ? {
       read: true,
-      write: true,
-      "delete": true,
       "export": true
     } : _ref$permissions,
     onSort = _ref.onSort,
@@ -1457,10 +1397,10 @@ function Table(_ref) {
     onColumnResize = _ref.onColumnResize;
     _ref.onColumnReorder;
     var onExport = _ref.onExport,
-    ariaLabel = _ref['aria-label'],
-    ariaDescribedBy = _ref['aria-describedby'],
-    _ref$dataTestid = _ref['data-testid'],
-    testId = _ref$dataTestid === undefined ? 'react-pro-table' : _ref$dataTestid,
+    ariaLabel = _ref["aria-label"],
+    ariaDescribedBy = _ref["aria-describedby"],
+    _ref$dataTestid = _ref["data-testid"],
+    testId = _ref$dataTestid === void 0 ? "react-pro-table" : _ref$dataTestid,
     legacyProps = _objectWithoutProperties(_ref, _excluded);
   // Merge with default configurations
   var mergedLocale = _objectSpread2(_objectSpread2({}, defaultLocale), locale);
@@ -1502,7 +1442,7 @@ function Table(_ref) {
     clearAllFilters = _useTableFilter.clearAllFilters,
     setGlobalSearchTerm = _useTableFilter.setGlobalSearchTerm;
   useDebounce(globalSearchTerm, 300);
-  var _useTablePagination = useTablePagination(filteredData, pagination === false ? filteredData.length : (pagination === null || pagination === undefined ? undefined : pagination.pageSize) || 10),
+  var _useTablePagination = useTablePagination(filteredData, pagination === false ? filteredData.length : (pagination === null || pagination === void 0 ? void 0 : pagination.pageSize) || 10),
     paginatedData = _useTablePagination.paginatedData,
     current = _useTablePagination.current,
     pageSize = _useTablePagination.pageSize,
@@ -1511,11 +1451,11 @@ function Table(_ref) {
     handlePageChange = _useTablePagination.handlePageChange,
     handlePageSizeChange = _useTablePagination.handlePageSizeChange,
     resetPagination = _useTablePagination.resetPagination;
-  var selection = useTableSelection(paginatedData, rowKey, (rowSelection === null || rowSelection === undefined ? undefined : rowSelection.type) || 'checkbox');
+  var selection = useTableSelection(paginatedData, rowKey, (rowSelection === null || rowSelection === void 0 ? void 0 : rowSelection.type) || "checkbox");
   //Legacy props support for backward compatibility
   useEffect(function () {
     if (legacyProps.columns && legacyProps.columnDisplayNames) {
-      console.warn('Using legacy columns prop. Please migrate to new columns format.');
+      console.warn("Using legacy columns prop. Please migrate to new columns format.");
     }
   }, [legacyProps]);
   useEffect(function () {
@@ -1523,11 +1463,17 @@ function Table(_ref) {
       setIsMobile(window.innerWidth < (responsive.sm || 768));
     };
     checkMobile();
-    window.addEventListener('resize', checkMobile);
+    window.addEventListener("resize", checkMobile);
     return function () {
-      return window.removeEventListener('resize', checkMobile);
+      return window.removeEventListener("resize", checkMobile);
     };
   }, [responsive.sm]);
+  // Sync selection with rowSelection onChange callback
+  useEffect(function () {
+    if ((rowSelection === null || rowSelection === void 0 ? void 0 : rowSelection.onChange) && selection) {
+      rowSelection.onChange(selection.selectedKeys, selection.selectedRows);
+    }
+  }, [selection === null || selection === void 0 ? void 0 : selection.selectedKeys, selection === null || selection === void 0 ? void 0 : selection.selectedRows, rowSelection]);
   //Column management
   var processedColumns = useMemo(function () {
     var processed = columns.map(function (col) {
@@ -1549,12 +1495,12 @@ function Table(_ref) {
   }, [columns, columnWidths, columnOrder, reorderable]);
   var handleSortClick = useCallback(function (columnKey) {
     handleSort(columnKey, multiSort);
-    onSort === null || onSort === undefined ? undefined : onSort(sortConfig);
+    onSort === null || onSort === void 0 ? void 0 : onSort(sortConfig);
   }, [handleSort, multiSort, sortConfig, onSort]);
   var handleFilterChange = useCallback(function (columnKey, value, type) {
     handleFilter(columnKey, value, type);
     resetPagination();
-    onFilter === null || onFilter === undefined ? undefined : onFilter(filterConfig);
+    onFilter === null || onFilter === void 0 ? void 0 : onFilter(filterConfig);
   }, [handleFilter, resetPagination, filterConfig, onFilter]);
   var handleCellCopy = useCallback(/*#__PURE__*/function () {
     var _ref2 = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee(value, cellKey) {
@@ -1580,7 +1526,7 @@ function Table(_ref) {
           case 9:
             _context.prev = 9;
             _context.t0 = _context["catch"](2);
-            console.warn('Failed to copy to clipboard:', _context.t0);
+            console.warn("Failed to copy to clipboard:", _context.t0);
           case 12:
           case "end":
             return _context.stop();
@@ -1594,26 +1540,26 @@ function Table(_ref) {
   var handleExportData = useCallback(function () {
     if (!onExport && !exportConfig) {
       // Default CSV export
-      var exportColumns = (exportConfig === null || exportConfig === undefined ? undefined : exportConfig.columns) || processedColumns.map(function (col) {
+      var exportColumns = (exportConfig === null || exportConfig === void 0 ? void 0 : exportConfig.columns) || processedColumns.map(function (col) {
         return col.key;
       });
       var exportHeaders = exportColumns.map(function (key) {
         var column = processedColumns.find(function (col) {
           return col.key === key;
         });
-        return (column === null || column === undefined ? undefined : column.title) || key;
+        return (column === null || column === void 0 ? void 0 : column.title) || key;
       });
-      var csvContent = exportUtils.toCSV((exportConfig === null || exportConfig === undefined ? undefined : exportConfig.transformer) ? exportConfig.transformer(filteredData) : filteredData, exportColumns, exportHeaders);
-      exportUtils.downloadCSV(csvContent, (exportConfig === null || exportConfig === undefined ? undefined : exportConfig.filename) || 'table-data.csv');
+      var csvContent = exportUtils.toCSV((exportConfig === null || exportConfig === void 0 ? void 0 : exportConfig.transformer) ? exportConfig.transformer(filteredData) : filteredData, exportColumns, exportHeaders);
+      exportUtils.downloadCSV(csvContent, (exportConfig === null || exportConfig === void 0 ? void 0 : exportConfig.filename) || "table-data.csv");
     } else {
-      onExport === null || onExport === undefined ? undefined : onExport(filteredData, exportConfig || {});
+      onExport === null || onExport === void 0 ? void 0 : onExport(filteredData, exportConfig || {});
     }
   }, [onExport, exportConfig, processedColumns, filteredData]);
   useCallback(function (columnKey, width) {
     setColumnWidths(function (prev) {
       return _objectSpread2(_objectSpread2({}, prev), {}, _defineProperty({}, columnKey, width));
     });
-    onColumnResize === null || onColumnResize === undefined ? undefined : onColumnResize(columnKey, width);
+    onColumnResize === null || onColumnResize === void 0 ? void 0 : onColumnResize(columnKey, width);
   }, [setColumnWidths, onColumnResize]);
   // Render helpers
   var renderSortIcon = function renderSortIcon(column) {
@@ -1626,7 +1572,7 @@ function Table(_ref) {
         className: styles.sortIcon
       });
     }
-    return sortState.direction === 'asc' ? jsx(MdArrowUpward, {
+    return sortState.direction === "asc" ? jsx(MdArrowUpward, {
       className: "".concat(styles.sortIcon, " ").concat(styles.sortIconActive)
     }) : jsx(MdArrowDownward, {
       className: "".concat(styles.sortIcon, " ").concat(styles.sortIconActive)
@@ -1650,7 +1596,7 @@ function Table(_ref) {
           className: styles.copyableContent,
           "data-tooltip-id": "copy-tooltip-".concat(cellKey),
           "data-tooltip-content": isCopied ? mergedLocale.copied : mergedLocale.copyTooltip,
-          children: String(value || '')
+          children: String(value || "")
         }), jsx(MdContentCopy, {
           className: styles.copyIcon,
           onClick: function onClick() {
@@ -1662,18 +1608,18 @@ function Table(_ref) {
       });
     }
     return jsx("span", {
-      children: String(value || '')
+      children: String(value || "")
     });
   };
   var renderHeaderCell = function renderHeaderCell(column) {
     var _a;
     return jsxs("th", {
-      className: "".concat(styles.tableHeader, " ").concat(column.fixed ? styles.stickyColumn : ''),
+      className: "".concat(styles.tableHeader, " ").concat(column.fixed ? styles.stickyColumn : ""),
       style: _objectSpread2({
         width: column.width,
         minWidth: column.minWidth,
         maxWidth: column.maxWidth,
-        textAlign: column.align || 'left'
+        textAlign: column.align || "left"
       }, column.headerStyle),
       onClick: function onClick() {
         return column.sortable && handleSortClick(column.key);
@@ -1686,7 +1632,7 @@ function Table(_ref) {
         }), renderSortIcon(column), column.filterable && jsx(MdFilterList, {
           className: "".concat(styles.filterIcon, " ").concat(filterConfig.some(function (f) {
             return f.key === column.key;
-          }) ? styles.filterIconActive : ''),
+          }) ? styles.filterIconActive : ""),
           onClick: function onClick(e) {
             e.stopPropagation();
             setFilterVisible(function (prev) {
@@ -1698,9 +1644,9 @@ function Table(_ref) {
         column: column,
         value: (_a = filterConfig.find(function (f) {
           return f.key === column.key;
-        })) === null || _a === undefined ? undefined : _a.value,
+        })) === null || _a === void 0 ? void 0 : _a.value,
         onChange: function onChange(value) {
-          return handleFilterChange(column.key, value, column.filterType || 'text');
+          return handleFilterChange(column.key, value, column.filterType || "text");
         },
         onClear: function onClear() {
           return clearFilter(column.key);
@@ -1710,39 +1656,42 @@ function Table(_ref) {
     }, column.key);
   };
   var renderBodyCell = function renderBodyCell(record, column, index) {
-    var value = column.dataIndex ? typeof column.dataIndex === 'function' ? column.dataIndex(record, index) : getNestedValue(record, column.dataIndex) : record[column.key];
+    var value = column.dataIndex ? typeof column.dataIndex === "function" ? column.dataIndex(record, index) : getNestedValue(record, column.dataIndex) : record[column.key];
     return jsx("td", {
-      className: "".concat(styles.tableCell, " ").concat(column.fixed ? styles.stickyColumn : ''),
+      className: "".concat(styles.tableCell, " ").concat(column.fixed ? styles.stickyColumn : ""),
       style: _objectSpread2({
-        textAlign: column.align || 'left'
+        textAlign: column.align || "left"
       }, column.cellStyle),
       children: renderCellContent(value, record, column, index)
     }, column.key);
   };
   var getRowKey = function getRowKey(record, index) {
-    return typeof rowKey === 'function' ? rowKey(record, index) : record[rowKey] || index;
+    return typeof rowKey === "function" ? rowKey(record, index) : record[rowKey] || index;
   };
   var renderSelectionColumn = function renderSelectionColumn() {
     if (!rowSelection) return null;
     return jsx("th", {
       className: styles.tableHeader,
-      children: rowSelection.type === 'checkbox' && jsx("div", {
+      children: rowSelection.type === "checkbox" && jsx("div", {
         className: styles.checkboxContainer,
+        role: "checkbox",
+        "aria-checked": selection.isAllSelected ? "true" : selection.isIndeterminate ? "mixed" : "false",
+        tabIndex: 0,
+        onClick: function onClick() {
+          return selection.handleSelectAll(!selection.isAllSelected);
+        },
+        onKeyDown: function onKeyDown(e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selection.handleSelectAll(!selection.isAllSelected);
+          }
+        },
         children: selection.isAllSelected ? jsx(MdCheckBox, {
-          className: styles.checkbox,
-          onClick: function onClick() {
-            return selection.handleSelectAll(false);
-          }
+          className: styles.checkbox
         }) : selection.isIndeterminate ? jsx(MdIndeterminateCheckBox, {
-          className: styles.checkbox,
-          onClick: function onClick() {
-            return selection.handleSelectAll(true);
-          }
+          className: styles.checkbox
         }) : jsx(MdCheckBoxOutlineBlank, {
-          className: styles.checkbox,
-          onClick: function onClick() {
-            return selection.handleSelectAll(true);
-          }
+          className: styles.checkbox
         })
       })
     });
@@ -1751,21 +1700,28 @@ function Table(_ref) {
     var _a;
     if (!rowSelection) return null;
     var isSelected = selection.isSelected(record, index);
-    var checkboxProps = ((_a = rowSelection.getCheckboxProps) === null || _a === undefined ? undefined : _a.call(rowSelection, record)) || {};
+    var checkboxProps = ((_a = rowSelection.getCheckboxProps) === null || _a === void 0 ? void 0 : _a.call(rowSelection, record)) || {};
     return jsx("td", {
       className: styles.tableCell,
       children: jsx("div", {
         className: styles.checkboxContainer,
+        role: "checkbox",
+        "aria-checked": isSelected ? "true" : "false",
+        "aria-disabled": checkboxProps.disabled || false,
+        tabIndex: checkboxProps.disabled ? -1 : 0,
+        onClick: function onClick() {
+          return !checkboxProps.disabled && selection.handleSelect(record, index, !isSelected);
+        },
+        onKeyDown: function onKeyDown(e) {
+          if (!checkboxProps.disabled && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            selection.handleSelect(record, index, !isSelected);
+          }
+        },
         children: isSelected ? jsx(MdCheckBox, {
-          className: "".concat(styles.checkbox, " ").concat(checkboxProps.disabled ? styles.disabled : ''),
-          onClick: function onClick() {
-            return !checkboxProps.disabled && selection.handleSelect(record, index, false);
-          }
+          className: "".concat(styles.checkbox, " ").concat(checkboxProps.disabled ? styles.disabled : "")
         }) : jsx(MdCheckBoxOutlineBlank, {
-          className: "".concat(styles.checkbox, " ").concat(checkboxProps.disabled ? styles.disabled : ''),
-          onClick: function onClick() {
-            return !checkboxProps.disabled && selection.handleSelect(record, index, true);
-          }
+          className: "".concat(styles.checkbox, " ").concat(checkboxProps.disabled ? styles.disabled : "")
         })
       })
     });
@@ -1826,7 +1782,7 @@ function Table(_ref) {
     "aria-label": ariaLabel,
     "aria-describedby": ariaDescribedBy,
     children: [jsxs("div", {
-      className: styles.tableHeader,
+      className: styles.containerHeader,
       children: [title && jsx("h2", {
         className: styles.tableTitle,
         children: title
@@ -1846,7 +1802,7 @@ function Table(_ref) {
           }), globalSearchTerm && jsx(MdClear, {
             className: styles.clearSearchButton,
             onClick: function onClick() {
-              return setGlobalSearchTerm('');
+              return setGlobalSearchTerm("");
             }
           })]
         }), (filterConfig.length > 0 || globalSearchTerm) && jsxs("button", {
@@ -1864,7 +1820,7 @@ function Table(_ref) {
     }), displayData.length > 0 ? jsx("div", {
       className: styles.tableWrapper,
       children: jsxs("table", {
-        className: "".concat(styles.table, " ").concat(stickyHeader ? styles.stickyHeader : ''),
+        className: "".concat(styles.table, " ").concat(stickyHeader ? styles.stickyHeader : ""),
         style: tableStyle,
         children: [jsx("thead", {
           children: jsxs("tr", {
@@ -1876,16 +1832,16 @@ function Table(_ref) {
         }), jsx("tbody", {
           children: displayData.map(function (record, index) {
             return jsxs("tr", {
-              className: "".concat(styles.tableRow, " ").concat(typeof rowClassName === 'function' ? rowClassName(record, index) : rowClassName || '', " ").concat((selection === null || selection === undefined ? undefined : selection.isSelected(record, index)) ? styles.selectedRow : ''),
-              style: typeof rowStyle === 'function' ? rowStyle(record, index) : rowStyle,
+              className: "".concat(styles.tableRow, " ").concat(typeof rowClassName === "function" ? rowClassName(record, index) : rowClassName || "", " ").concat((selection === null || selection === void 0 ? void 0 : selection.isSelected(record, index)) ? styles.selectedRow : ""),
+              style: typeof rowStyle === "function" ? rowStyle(record, index) : rowStyle,
               onClick: function onClick(e) {
-                return onRowClick === null || onRowClick === undefined ? undefined : onRowClick(record, index, e);
+                return onRowClick === null || onRowClick === void 0 ? void 0 : onRowClick(record, index, e);
               },
               onDoubleClick: function onDoubleClick(e) {
-                return onRowDoubleClick === null || onRowDoubleClick === undefined ? undefined : onRowDoubleClick(record, index, e);
+                return onRowDoubleClick === null || onRowDoubleClick === void 0 ? void 0 : onRowDoubleClick(record, index, e);
               },
               onContextMenu: function onContextMenu(e) {
-                return onRowContextMenu === null || onRowContextMenu === undefined ? undefined : onRowContextMenu(record, index, e);
+                return onRowContextMenu === null || onRowContextMenu === void 0 ? void 0 : onRowContextMenu(record, index, e);
               },
               children: [renderSelectionCell(record, index), processedColumns.map(function (column) {
                 return renderBodyCell(record, column, index);
@@ -1895,11 +1851,11 @@ function Table(_ref) {
                   className: styles.actionsContainer,
                   children: actions.map(function (action) {
                     return jsxs("button", {
-                      className: "".concat(styles.actionButton, " ").concat(styles["actionButton".concat(action.type || 'default')]),
+                      className: "".concat(styles.actionButton, " ").concat(styles["actionButton".concat(action.type || "default")]),
                       onClick: function onClick() {
                         return action.onClick(record, index);
                       },
-                      disabled: typeof action.disabled === 'function' ? action.disabled(record, index) : action.disabled,
+                      disabled: typeof action.disabled === "function" ? action.disabled(record, index) : action.disabled,
                       title: action.tooltip,
                       "data-testid": "".concat(testId, "-action-").concat(action.key),
                       children: [action.icon, action.label]
@@ -1934,11 +1890,6 @@ function Table(_ref) {
       showTotal: pagination.showTotal,
       locale: mergedLocale,
       testId: "".concat(testId, "-pagination")
-    }), jsx("div", {
-      className: styles.tableInfo,
-      children: jsxs("span", {
-        children: [pagination !== false ? "Showing ".concat((current - 1) * pageSize + 1, " to ").concat(Math.min(current * pageSize, total), " of ").concat(total, " entries") : "Showing ".concat(total, " entries"), filterConfig.length > 0 && " (filtered from ".concat(data.length, " total entries)")]
-      })
     })]
   });
 }

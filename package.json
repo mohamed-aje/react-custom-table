@@ -12,6 +12,7 @@
     "build": "rollup -c",
     "build:watch": "rollup -c -w",
     "dev": "rollup -c -w",
+    "demo": "vite",
     "prepare": "npm run build",
     "test": "jest",
     "test:watch": "jest --watch",
@@ -72,6 +73,7 @@
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
     "@types/react-window": "^1.8.8",
+    "@vitejs/plugin-react": "^5.1.4",
     "eslint": "^8.56.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-jsx-a11y": "^6.8.0",
@@ -86,6 +88,7 @@
     "size-limit": "^11.0.1",
     "storybook": "^7.6.0",
     "ts-jest": "^29.1.1",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "vite": "^7.3.1"
   }
 }

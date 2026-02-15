@@ -1,5 +1,5 @@
-import React from 'react';
-import { TableColumn, LocaleConfig } from '../types';
+import React from "react";
+import { TableColumn, LocaleConfig } from "../types";
 export interface ColumnFilterProps<T = any> {
     column: TableColumn<T>;
     value: any;

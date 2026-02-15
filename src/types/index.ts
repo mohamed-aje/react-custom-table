@@ -1,4 +1,4 @@
-import { ReactNode, CSSProperties } from 'react';
+import { ReactNode, CSSProperties } from "react";
 
 /**
  * Generic data type for table rows
@@ -30,7 +30,7 @@ export interface TableColumn<T = TableRowData> {
   /** Whether the column is filterable */
   filterable?: boolean;
   /** Filter type for the column */
-  filterType?: 'text' | 'select' | 'dateRange' | 'number' | 'custom';
+  filterType?: "text" | "select" | "dateRange" | "number" | "custom";
   /** Filter options for select type */
   filterOptions?: Array<{ label: string; value: any }>;
   /** Custom filter function */
@@ -40,9 +40,9 @@ export interface TableColumn<T = TableRowData> {
   /** Whether the column content is copyable */
   copyable?: boolean;
   /** Text alignment */
-  align?: 'left' | 'center' | 'right';
+  align?: "left" | "center" | "right";
   /** Whether the column is fixed */
-  fixed?: 'left' | 'right';
+  fixed?: "left" | "right";
   /** Column header style */
   headerStyle?: CSSProperties;
   /** Column cell style */
@@ -58,7 +58,7 @@ export interface SortConfig<T = TableRowData> {
   /** Column key to sort by */
   key: string;
   /** Sort direction */
-  direction: 'asc' | 'desc';
+  direction: "asc" | "desc";
   /** Custom sort function */
   sorter?: (a: T, b: T) => number;
 }
@@ -72,7 +72,7 @@ export interface FilterConfig {
   /** Filter value */
   value: any;
   /** Filter type */
-  type: 'text' | 'select' | 'dateRange' | 'number' | 'custom';
+  type: "text" | "select" | "dateRange" | "number" | "custom";
   /** Custom filter function */
   filterFn?: (value: any, record: TableRowData) => boolean;
 }
@@ -112,7 +112,7 @@ export interface ActionConfig<T = TableRowData> {
   /** Whether the action is disabled */
   disabled?: boolean | ((record: T, index: number) => boolean);
   /** Button type */
-  type?: 'primary' | 'default' | 'danger' | 'link';
+  type?: "primary" | "default" | "danger" | "link";
   /** Tooltip text */
   tooltip?: string;
   /** Permission required for this action */
@@ -198,7 +198,7 @@ export interface ExportConfig<T = TableRowData> {
   /** Include header row */
   includeHeader?: boolean;
   /** Export format */
-  format?: 'csv' | 'xlsx' | 'json';
+  format?: "csv" | "xlsx" | "json";
 }
 
 /**
@@ -245,7 +245,7 @@ export interface TableProps<T = TableRowData> {
   actions?: ActionConfig<T>[];
   /** Row selection */
   rowSelection?: {
-    type: 'checkbox' | 'radio';
+    type: "checkbox" | "radio";
     selectedKeys: (string | number)[];
     onChange: (selectedKeys: (string | number)[], selectedRows: T[]) => void;
     getCheckboxProps?: (record: T) => { disabled?: boolean };
@@ -298,49 +298,60 @@ export interface TableProps<T = TableRowData> {
   /** Event handlers */
   onSort?: (sortConfig: SortConfig<T>[]) => void;
   onFilter?: (filterConfig: FilterConfig[]) => void;
-  onPaginationChange?: (pagination: { current: number; pageSize: number }) => void;
+  onPaginationChange?: (pagination: {
+    current: number;
+    pageSize: number;
+  }) => void;
   onRowClick?: (record: T, index: number, event: React.MouseEvent) => void;
-  onRowDoubleClick?: (record: T, index: number, event: React.MouseEvent) => void;
-  onRowContextMenu?: (record: T, index: number, event: React.MouseEvent) => void;
+  onRowDoubleClick?: (
+    record: T,
+    index: number,
+    event: React.MouseEvent
+  ) => void;
+  onRowContextMenu?: (
+    record: T,
+    index: number,
+    event: React.MouseEvent
+  ) => void;
   onColumnResize?: (columnKey: string, width: number) => void;
   onColumnReorder?: (columns: TableColumn<T>[]) => void;
   onExport?: (data: T[], config: ExportConfig<T>) => void;
   /** Accessibility props */
-  'aria-label'?: string;
-  'aria-describedby'?: string;
+  "aria-label"?: string;
+  "aria-describedby"?: string;
   /** Test props */
-  'data-testid'?: string;
+  "data-testid"?: string;
 }
 
 /**
  * Default locale configuration
  */
 export const defaultLocale: LocaleConfig = {
-  filterPlaceholder: 'Search...',
-  clearFilter: 'Clear',
-  noData: 'No data available',
-  noPermission: 'No permission to view this data',
-  loading: 'Loading...',
-  itemsPerPage: 'Items per page',
-  exportCSV: 'Export CSV',
-  copyTooltip: 'Click to copy',
-  copied: 'Copied!',
+  filterPlaceholder: "Search...",
+  clearFilter: "Clear",
+  noData: "No data available",
+  noPermission: "No permission to view this data",
+  loading: "Loading...",
+  itemsPerPage: "Items per page",
+  exportCSV: "Export CSV",
+  copyTooltip: "Click to copy",
+  copied: "Copied!",
   pagination: {
-    previous: 'Previous',
-    next: 'Next',
-    page: 'Page',
-    total: 'Total {total} items',
+    previous: "Previous",
+    next: "Next",
+    page: "Page",
+    total: "Total {total} items",
   },
   sort: {
-    sortAsc: 'Sort ascending',
-    sortDesc: 'Sort descending',
-    cancelSort: 'Cancel sort',
+    sortAsc: "Sort ascending",
+    sortDesc: "Sort descending",
+    cancelSort: "Cancel sort",
   },
   actions: {
-    view: 'View',
-    edit: 'Edit',
-    delete: 'Delete',
-    resetPassword: 'Reset Password',
+    view: "View",
+    edit: "Edit",
+    delete: "Delete",
+    resetPassword: "Reset Password",
   },
 };
 
@@ -348,12 +359,13 @@ export const defaultLocale: LocaleConfig = {
  * Default theme configuration
  */
 export const defaultTheme: ThemeConfig = {
-  primaryColor: '#3498db',
-  borderColor: '#e1e8ed',
-  headerBg: '#f8fafc',
-  rowHoverBg: '#f1f5f9',
-  selectedRowBg: '#e3f2fd',
-  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-  borderRadius: '8px',
-  boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+  primaryColor: "#3498db",
+  borderColor: "#e1e8ed",
+  headerBg: "#f8fafc",
+  rowHoverBg: "#f1f5f9",
+  selectedRowBg: "#e3f2fd",
+  fontFamily:
+    '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+  borderRadius: "8px",
+  boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
 };

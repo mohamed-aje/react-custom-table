@@ -1,7 +1,13 @@
-import React from 'react';
-import { TableColumn, TableRowData, LocaleConfig, ThemeConfig, ActionConfig } from '../types';
-import { getNestedValue } from '../hooks';
-import styles from '../styles/MobileCard.module.css';
+import React from "react";
+import {
+  TableColumn,
+  TableRowData,
+  LocaleConfig,
+  ThemeConfig,
+  ActionConfig,
+} from "../types";
+import { getNestedValue } from "../hooks";
+import styles from "../styles/MobileCard.module.css";
 
 export interface MobileCardProps<T extends TableRowData = TableRowData> {
   data: T[];
@@ -25,10 +31,10 @@ export const MobileCard: React.FC<MobileCardProps> = ({
   locale,
   theme,
   onRowClick,
-  testId = 'mobile-card',
+  testId = "mobile-card",
 }) => {
   const renderCardContent = (record: any, index: number) => (
-    <div 
+    <div
       key={index}
       className={styles.card}
       onClick={(e) => onRowClick?.(record, index, e)}
@@ -39,27 +45,31 @@ export const MobileCard: React.FC<MobileCardProps> = ({
           <input
             type="checkbox"
             checked={selection.isSelected(record, index)}
-            onChange={(e) => selection.handleSelect(record, index, e.target.checked)}
+            onChange={(e) =>
+              selection.handleSelect(record, index, e.target.checked)
+            }
             className={styles.cardCheckbox}
           />
         </div>
       )}
 
       <div className={styles.cardBody}>
-        {columns.map(column => {
+        {columns.map((column) => {
           if (column.hidden) return null;
 
-          const value = column.dataIndex 
-            ? (typeof column.dataIndex === 'function' 
-                ? column.dataIndex(record, index)
-                : getNestedValue(record, column.dataIndex))
+          const value = column.dataIndex
+            ? typeof column.dataIndex === "function"
+              ? column.dataIndex(record, index)
+              : getNestedValue(record, column.dataIndex)
             : record[column.key];
 
           return (
             <div key={column.key} className={styles.cardField}>
               <span className={styles.cardLabel}>{column.title}:</span>
               <span className={styles.cardValue}>
-                {column.render ? column.render(value, record, index) : String(value || '')}
+                {column.render
+                  ? column.render(value, record, index)
+                  : String(value || "")}
               </span>
             </div>
           );
@@ -68,16 +78,16 @@ export const MobileCard: React.FC<MobileCardProps> = ({
 
       {actions.length > 0 && (
         <div className={styles.cardActions}>
-          {actions.map(action => (
+          {actions.map((action) => (
             <button
               key={action.key}
-              className={`${styles.cardActionButton} ${styles[`cardActionButton${action.type || 'default'}`]}`}
+              className={`${styles.cardActionButton} ${styles[`cardActionButton${action.type || "default"}`]}`}
               onClick={(e) => {
                 e.stopPropagation();
                 action.onClick(record, index);
               }}
               disabled={
-                typeof action.disabled === 'function' 
+                typeof action.disabled === "function"
                   ? action.disabled(record, index)
                   : action.disabled
               }

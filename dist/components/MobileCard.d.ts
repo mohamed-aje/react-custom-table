@@ -1,5 +1,5 @@
-import React from 'react';
-import { TableColumn, TableRowData, LocaleConfig, ThemeConfig, ActionConfig } from '../types';
+import React from "react";
+import { TableColumn, TableRowData, LocaleConfig, ThemeConfig, ActionConfig } from "../types";
 export interface MobileCardProps<T extends TableRowData = TableRowData> {
     data: T[];
     columns: TableColumn<T>[];

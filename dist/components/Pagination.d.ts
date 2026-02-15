@@ -1,5 +1,5 @@
-import React from 'react';
-import { LocaleConfig } from '../types';
+import React from "react";
+import { LocaleConfig } from "../types";
 export interface PaginationProps {
     current: number;
     total: number;

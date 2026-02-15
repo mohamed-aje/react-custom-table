@@ -1,4 +1,4 @@
-import { TableRowData, FilterConfig, SortConfig } from '../types';
+import { TableRowData, FilterConfig, SortConfig } from "../types";
 /**
  * Custom hook for table sorting
  */
@@ -38,7 +38,7 @@ export declare function useTablePagination<T extends TableRowData>(data: T[], in
 /**
  * Custom hook for table selection
  */
-export declare function useTableSelection<T extends TableRowData>(data: T[], rowKey?: string | ((record: T, index: number) => string | number), type?: 'checkbox' | 'radio'): {
+export declare function useTableSelection<T extends TableRowData>(data: T[], rowKey?: string | ((record: T, index: number) => string | number), type?: "checkbox" | "radio"): {
     selectedKeys: (string | number)[];
     selectedRows: T[];
     handleSelect: (record: T, index: number, selected: boolean) => void;

@@ -1,5 +1,5 @@
-import { useMemo, useState, useCallback, useEffect } from 'react';
-import { TableRowData, FilterConfig, SortConfig } from '../types';
+import { useMemo, useState, useCallback, useEffect } from "react";
+import { TableRowData, FilterConfig, SortConfig } from "../types";
 
 /**
  * Custom hook for table sorting
@@ -8,7 +8,9 @@ export function useTableSort<T extends TableRowData>(
   data: T[],
   initialSort?: SortConfig<T>[]
 ) {
-  const [sortConfig, setSortConfig] = useState<SortConfig<T>[]>(initialSort || []);
+  const [sortConfig, setSortConfig] = useState<SortConfig<T>[]>(
+    initialSort || []
+  );
 
   const sortedData = useMemo(() => {
     if (sortConfig.length === 0) return data;
@@ -16,21 +18,21 @@ export function useTableSort<T extends TableRowData>(
     return [...data].sort((a, b) => {
       for (const config of sortConfig) {
         const { key, direction, sorter } = config;
-        
+
         let comparison = 0;
-        
+
         if (sorter) {
           comparison = sorter(a, b);
         } else {
           const aValue = getNestedValue(a, key);
           const bValue = getNestedValue(b, key);
-          
+
           if (aValue < bValue) comparison = -1;
           else if (aValue > bValue) comparison = 1;
         }
-        
+
         if (comparison !== 0) {
-          return direction === 'asc' ? comparison : -comparison;
+          return direction === "asc" ? comparison : -comparison;
         }
       }
       return 0;
@@ -38,36 +40,38 @@ export function useTableSort<T extends TableRowData>(
   }, [data, sortConfig]);
 
   const handleSort = useCallback((key: string, multiSort = false) => {
-    setSortConfig(prevConfig => {
-      const existingIndex = prevConfig.findIndex(config => config.key === key);
-      
+    setSortConfig((prevConfig) => {
+      const existingIndex = prevConfig.findIndex(
+        (config) => config.key === key
+      );
+
       if (!multiSort) {
         // Single column sort
         if (existingIndex >= 0) {
           const existing = prevConfig[existingIndex];
-          if (existing.direction === 'asc') {
-            return [{ ...existing, direction: 'desc' }];
+          if (existing.direction === "asc") {
+            return [{ ...existing, direction: "desc" }];
           } else {
             return [];
           }
         } else {
-          return [{ key, direction: 'asc' }];
+          return [{ key, direction: "asc" }];
         }
       } else {
         // Multi-column sort
         const newConfig = [...prevConfig];
-        
+
         if (existingIndex >= 0) {
           const existing = newConfig[existingIndex];
-          if (existing.direction === 'asc') {
-            newConfig[existingIndex] = { ...existing, direction: 'desc' };
+          if (existing.direction === "asc") {
+            newConfig[existingIndex] = { ...existing, direction: "desc" };
           } else {
             newConfig.splice(existingIndex, 1);
           }
         } else {
-          newConfig.push({ key, direction: 'asc' });
+          newConfig.push({ key, direction: "asc" });
         }
-        
+
         return newConfig;
       }
     });
@@ -93,37 +97,41 @@ export function useTableFilter<T extends TableRowData>(
   data: T[],
   initialFilters?: FilterConfig[]
 ) {
-  const [filterConfig, setFilterConfig] = useState<FilterConfig[]>(initialFilters || []);
-  const [globalSearchTerm, setGlobalSearchTerm] = useState('');
+  const [filterConfig, setFilterConfig] = useState<FilterConfig[]>(
+    initialFilters || []
+  );
+  const [globalSearchTerm, setGlobalSearchTerm] = useState("");
 
   const filteredData = useMemo(() => {
     let filtered = data;
 
     // Apply column filters
     if (filterConfig.length > 0) {
-      filtered = filtered.filter(record => {
-        return filterConfig.every(filter => {
+      filtered = filtered.filter((record) => {
+        return filterConfig.every((filter) => {
           const { key, value, type, filterFn } = filter;
-          
+
           if (!value && value !== 0) return true;
-          
+
           if (filterFn) {
             return filterFn(value, record);
           }
-          
+
           const recordValue = getNestedValue(record, key);
-          
+
           switch (type) {
-            case 'text':
-              return String(recordValue).toLowerCase().includes(String(value).toLowerCase());
-            case 'select':
+            case "text":
+              return String(recordValue)
+                .toLowerCase()
+                .includes(String(value).toLowerCase());
+            case "select":
               return recordValue === value;
-            case 'number':
+            case "number":
               return Number(recordValue) === Number(value);
-            case 'dateRange':
+            case "dateRange":
               if (Array.isArray(value) && value.length === 2) {
                 const recordDate = new Date(recordValue);
-                const [start, end] = value.map(d => new Date(d));
+                const [start, end] = value.map((d) => new Date(d));
                 return recordDate >= start && recordDate <= end;
               }
               return true;
@@ -137,8 +145,8 @@ export function useTableFilter<T extends TableRowData>(
     // Apply global search
     if (globalSearchTerm) {
       const searchTerm = globalSearchTerm.toLowerCase();
-      filtered = filtered.filter(record =>
-        Object.values(record).some(value =>
+      filtered = filtered.filter((record) =>
+        Object.values(record).some((value) =>
           String(value).toLowerCase().includes(searchTerm)
         )
       );
@@ -147,44 +155,51 @@ export function useTableFilter<T extends TableRowData>(
     return filtered;
   }, [data, filterConfig, globalSearchTerm]);
 
-  const handleFilter = useCallback((key: string, value: any, type: FilterConfig['type'] = 'text') => {
-    setFilterConfig(prevConfig => {
-      const existingIndex = prevConfig.findIndex(config => config.key === key);
-      
-      if (!value && value !== 0) {
-        // Remove filter
-        if (existingIndex >= 0) {
-          return prevConfig.filter((_, index) => index !== existingIndex);
+  const handleFilter = useCallback(
+    (key: string, value: any, type: FilterConfig["type"] = "text") => {
+      setFilterConfig((prevConfig) => {
+        const existingIndex = prevConfig.findIndex(
+          (config) => config.key === key
+        );
+
+        if (!value && value !== 0) {
+          // Remove filter
+          if (existingIndex >= 0) {
+            return prevConfig.filter((_, index) => index !== existingIndex);
+          }
+          return prevConfig;
         }
-        return prevConfig;
-      }
-      
-      const newFilter: FilterConfig = { key, value, type };
-      
-      if (existingIndex >= 0) {
-        // Update existing filter
-        const newConfig = [...prevConfig];
-        newConfig[existingIndex] = newFilter;
-        return newConfig;
-      } else {
-        // Add new filter
-        return [...prevConfig, newFilter];
-      }
-    });
-  }, []);
+
+        const newFilter: FilterConfig = { key, value, type };
+
+        if (existingIndex >= 0) {
+          // Update existing filter
+          const newConfig = [...prevConfig];
+          newConfig[existingIndex] = newFilter;
+          return newConfig;
+        } else {
+          // Add new filter
+          return [...prevConfig, newFilter];
+        }
+      });
+    },
+    []
+  );
 
   const clearFilter = useCallback((key?: string) => {
     if (key) {
-      setFilterConfig(prevConfig => prevConfig.filter(config => config.key !== key));
+      setFilterConfig((prevConfig) =>
+        prevConfig.filter((config) => config.key !== key)
+      );
     } else {
       setFilterConfig([]);
-      setGlobalSearchTerm('');
+      setGlobalSearchTerm("");
     }
   }, []);
 
   const clearAllFilters = useCallback(() => {
     setFilterConfig([]);
-    setGlobalSearchTerm('');
+    setGlobalSearchTerm("");
   }, []);
 
   return {
@@ -253,14 +268,19 @@ export function useTablePagination<T extends TableRowData>(
  */
 export function useTableSelection<T extends TableRowData>(
   data: T[],
-  rowKey: string | ((record: T, index: number) => string | number) = 'id',
-  type: 'checkbox' | 'radio' = 'checkbox'
+  rowKey: string | ((record: T, index: number) => string | number) = "id",
+  type: "checkbox" | "radio" = "checkbox"
 ) {
   const [selectedKeys, setSelectedKeys] = useState<(string | number)[]>([]);
 
-  const getRowKey = useCallback((record: T, index: number): string | number => {
-    return typeof rowKey === 'function' ? rowKey(record, index) : record[rowKey] || index;
-  }, [rowKey]);
+  const getRowKey = useCallback(
+    (record: T, index: number): string | number => {
+      return typeof rowKey === "function"
+        ? rowKey(record, index)
+        : record[rowKey] || index;
+    },
+    [rowKey]
+  );
 
   const selectedRows = useMemo(() => {
     return data.filter((record, index) => {
@@ -269,34 +289,39 @@ export function useTableSelection<T extends TableRowData>(
     });
   }, [data, selectedKeys, getRowKey]);
 
-  const handleSelect = useCallback((record: T, index: number, selected: boolean) => {
-    const key = getRowKey(record, index);
-    
-    if (type === 'radio') {
-      setSelectedKeys(selected ? [key] : []);
-    } else {
-      setSelectedKeys(prev =>
-        selected
-          ? [...prev, key]
-          : prev.filter(k => k !== key)
-      );
-    }
-  }, [getRowKey, type]);
+  const handleSelect = useCallback(
+    (record: T, index: number, selected: boolean) => {
+      const key = getRowKey(record, index);
 
-  const handleSelectAll = useCallback((selected: boolean) => {
-    if (type === 'checkbox') {
-      setSelectedKeys(
-        selected
-          ? data.map((record, index) => getRowKey(record, index))
-          : []
-      );
-    }
-  }, [data, getRowKey, type]);
+      if (type === "radio") {
+        setSelectedKeys(selected ? [key] : []);
+      } else {
+        setSelectedKeys((prev) =>
+          selected ? [...prev, key] : prev.filter((k) => k !== key)
+        );
+      }
+    },
+    [getRowKey, type]
+  );
 
-  const isSelected = useCallback((record: T, index: number): boolean => {
-    const key = getRowKey(record, index);
-    return selectedKeys.includes(key);
-  }, [selectedKeys, getRowKey]);
+  const handleSelectAll = useCallback(
+    (selected: boolean) => {
+      if (type === "checkbox") {
+        setSelectedKeys(
+          selected ? data.map((record, index) => getRowKey(record, index)) : []
+        );
+      }
+    },
+    [data, getRowKey, type]
+  );
+
+  const isSelected = useCallback(
+    (record: T, index: number): boolean => {
+      const key = getRowKey(record, index);
+      return selectedKeys.includes(key);
+    },
+    [selectedKeys, getRowKey]
+  );
 
   const isAllSelected = useMemo(() => {
     return data.length > 0 && selectedKeys.length === data.length;
@@ -327,7 +352,7 @@ export function useTableSelection<T extends TableRowData>(
  * Utility function to get nested object values
  */
 export function getNestedValue(obj: any, path: string): any {
-  return path.split('.').reduce((current, key) => current?.[key], obj);
+  return path.split(".").reduce((current, key) => current?.[key], obj);
 }
 
 /**
@@ -366,15 +391,19 @@ export function useLocalStorage<T>(
     }
   });
 
-  const setValue = useCallback((value: T | ((val: T) => T)) => {
-    try {
-      const valueToStore = value instanceof Function ? value(storedValue) : value;
-      setStoredValue(valueToStore);
-      window.localStorage.setItem(key, JSON.stringify(valueToStore));
-    } catch (error) {
-      console.warn(`Error setting localStorage key "${key}":`, error);
-    }
-  }, [key, storedValue]);
+  const setValue = useCallback(
+    (value: T | ((val: T) => T)) => {
+      try {
+        const valueToStore =
+          value instanceof Function ? value(storedValue) : value;
+        setStoredValue(valueToStore);
+        window.localStorage.setItem(key, JSON.stringify(valueToStore));
+      } catch (error) {
+        console.warn(`Error setting localStorage key "${key}":`, error);
+      }
+    },
+    [key, storedValue]
+  );
 
   return [storedValue, setValue];
 }
@@ -391,33 +420,35 @@ export const exportUtils = {
     columns: string[],
     headers: string[] = columns
   ): string => {
-    const csvHeaders = headers.join(',');
-    const csvRows = data.map(row =>
-      columns.map(col => {
-        const value = getNestedValue(row, col);
-        // Escape commas and quotes in CSV
-        const stringValue = String(value ?? '');
-        return stringValue.includes(',') || stringValue.includes('"')
-          ? `"${stringValue.replace(/"/g, '""')}"`
-          : stringValue;
-      }).join(',')
+    const csvHeaders = headers.join(",");
+    const csvRows = data.map((row) =>
+      columns
+        .map((col) => {
+          const value = getNestedValue(row, col);
+          // Escape commas and quotes in CSV
+          const stringValue = String(value ?? "");
+          return stringValue.includes(",") || stringValue.includes('"')
+            ? `"${stringValue.replace(/"/g, '""')}"`
+            : stringValue;
+        })
+        .join(",")
     );
-    
-    return [csvHeaders, ...csvRows].join('\n');
+
+    return [csvHeaders, ...csvRows].join("\n");
   },
 
   /**
    * Download CSV file
    */
-  downloadCSV: (csvContent: string, filename: string = 'table-data.csv') => {
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    
+  downloadCSV: (csvContent: string, filename: string = "table-data.csv") => {
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+
     if (link.download !== undefined) {
       const url = URL.createObjectURL(blob);
-      link.setAttribute('href', url);
-      link.setAttribute('download', filename);
-      link.style.visibility = 'hidden';
+      link.setAttribute("href", url);
+      link.setAttribute("download", filename);
+      link.style.visibility = "hidden";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

@@ -1,4 +1,4 @@
-import { ReactNode, CSSProperties } from 'react';
+import { ReactNode, CSSProperties } from "react";
 /**
  * Generic data type for table rows
  */
@@ -28,7 +28,7 @@ export interface TableColumn<T = TableRowData> {
     /** Whether the column is filterable */
     filterable?: boolean;
     /** Filter type for the column */
-    filterType?: 'text' | 'select' | 'dateRange' | 'number' | 'custom';
+    filterType?: "text" | "select" | "dateRange" | "number" | "custom";
     /** Filter options for select type */
     filterOptions?: Array<{
         label: string;
@@ -41,9 +41,9 @@ export interface TableColumn<T = TableRowData> {
     /** Whether the column content is copyable */
     copyable?: boolean;
     /** Text alignment */
-    align?: 'left' | 'center' | 'right';
+    align?: "left" | "center" | "right";
     /** Whether the column is fixed */
-    fixed?: 'left' | 'right';
+    fixed?: "left" | "right";
     /** Column header style */
     headerStyle?: CSSProperties;
     /** Column cell style */
@@ -58,7 +58,7 @@ export interface SortConfig<T = TableRowData> {
     /** Column key to sort by */
     key: string;
     /** Sort direction */
-    direction: 'asc' | 'desc';
+    direction: "asc" | "desc";
     /** Custom sort function */
     sorter?: (a: T, b: T) => number;
 }
@@ -71,7 +71,7 @@ export interface FilterConfig {
     /** Filter value */
     value: any;
     /** Filter type */
-    type: 'text' | 'select' | 'dateRange' | 'number' | 'custom';
+    type: "text" | "select" | "dateRange" | "number" | "custom";
     /** Custom filter function */
     filterFn?: (value: any, record: TableRowData) => boolean;
 }
@@ -109,7 +109,7 @@ export interface ActionConfig<T = TableRowData> {
     /** Whether the action is disabled */
     disabled?: boolean | ((record: T, index: number) => boolean);
     /** Button type */
-    type?: 'primary' | 'default' | 'danger' | 'link';
+    type?: "primary" | "default" | "danger" | "link";
     /** Tooltip text */
     tooltip?: string;
     /** Permission required for this action */
@@ -192,7 +192,7 @@ export interface ExportConfig<T = TableRowData> {
     /** Include header row */
     includeHeader?: boolean;
     /** Export format */
-    format?: 'csv' | 'xlsx' | 'json';
+    format?: "csv" | "xlsx" | "json";
 }
 /**
  * Virtualization configuration
@@ -237,7 +237,7 @@ export interface TableProps<T = TableRowData> {
     actions?: ActionConfig<T>[];
     /** Row selection */
     rowSelection?: {
-        type: 'checkbox' | 'radio';
+        type: "checkbox" | "radio";
         selectedKeys: (string | number)[];
         onChange: (selectedKeys: (string | number)[], selectedRows: T[]) => void;
         getCheckboxProps?: (record: T) => {
@@ -303,10 +303,10 @@ export interface TableProps<T = TableRowData> {
     onColumnReorder?: (columns: TableColumn<T>[]) => void;
     onExport?: (data: T[], config: ExportConfig<T>) => void;
     /** Accessibility props */
-    'aria-label'?: string;
-    'aria-describedby'?: string;
+    "aria-label"?: string;
+    "aria-describedby"?: string;
     /** Test props */
-    'data-testid'?: string;
+    "data-testid"?: string;
 }
 /**
  * Default locale configuration
