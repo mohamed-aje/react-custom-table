@@ -2,7 +2,7 @@ import babel from "@rollup/plugin-babel";
 import commonjs from "@rollup/plugin-commonjs";
 import resolve from "@rollup/plugin-node-resolve";
 import typescript from "@rollup/plugin-typescript";
-import postcss from "rollup-plugin-postcss";
+import styles from "rollup-plugin-styler";
 
 export default {
   input: "src/index.ts",
@@ -12,11 +12,13 @@ export default {
       format: "cjs",
       exports: "named",
       sourcemap: true,
+      assetFileNames: "[name][extname]",
     },
     {
       file: "dist/index.esm.js",
       format: "esm",
       sourcemap: true,
+      assetFileNames: "[name][extname]",
     },
   ],
   plugins: [
@@ -34,8 +36,8 @@ export default {
       exclude: "node_modules/**",
       extensions: [".js", ".jsx", ".ts", ".tsx"],
     }),
-    postcss({
-      extract: true,
+    styles({
+      mode: "extract",
       minimize: true,
       modules: true,
     }),

@@ -18,8 +18,7 @@ export interface PaginationProps {
   showSizeChanger?: boolean;
   showQuickJumper?: boolean;
   showTotal?:
-    | boolean
-    | ((total: number, range: [number, number]) => React.ReactNode);
+    boolean | ((total: number, range: [number, number]) => React.ReactNode);
   locale: LocaleConfig;
   testId?: string;
 }
@@ -58,7 +57,7 @@ export const Pagination: React.FC<PaginationProps> = ({
     const pages = [];
     const maxVisiblePages = 5;
     let startPage = Math.max(1, current - Math.floor(maxVisiblePages / 2));
-    let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+    const endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
 
     if (endPage - startPage < maxVisiblePages - 1) {
       startPage = Math.max(1, endPage - maxVisiblePages + 1);
@@ -141,6 +140,7 @@ export const Pagination: React.FC<PaginationProps> = ({
       {showSizeChanger && onPageSizeChange && (
         <div className={styles.pageSizeChanger}>
           <select
+            aria-label={locale.itemsPerPage}
             value={pageSize}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}
             className={styles.pageSizeSelect}

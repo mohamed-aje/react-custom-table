@@ -13,5 +13,5 @@ export interface MobileCardProps<T extends TableRowData = TableRowData> {
     onRowClick?: (record: T, index: number, event: React.MouseEvent) => void;
     testId?: string;
 }
-export declare const MobileCard: React.FC<MobileCardProps>;
+export declare function MobileCard<T extends TableRowData = TableRowData>({ data, columns, actions, selection, locale, theme, onRowClick, testId, }: MobileCardProps<T>): React.JSX.Element;
 //# sourceMappingURL=MobileCard.d.ts.map

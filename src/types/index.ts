@@ -359,7 +359,7 @@ export const defaultLocale: LocaleConfig = {
  * Default theme configuration
  */
 export const defaultTheme: ThemeConfig = {
-  primaryColor: "#3498db",
+  primaryColor: "#1d4ed8",
   borderColor: "#e1e8ed",
   headerBg: "#f8fafc",
   rowHoverBg: "#f1f5f9",

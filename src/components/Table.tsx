@@ -1,4 +1,10 @@
-import React, { useMemo, useState, useCallback, useEffect } from "react";
+import React, {
+  useMemo,
+  useState,
+  useCallback,
+  useEffect,
+  useRef,
+} from "react";
 import {
   MdArrowUpward,
   MdArrowDownward,
@@ -18,7 +24,6 @@ import {
   TableProps,
   TableColumn,
   TableRowData,
-  SortConfig,
   FilterConfig,
   defaultLocale,
   defaultTheme,
@@ -28,7 +33,6 @@ import {
   useTableFilter,
   useTablePagination,
   useTableSelection,
-  useDebounce,
   useLocalStorage,
   exportUtils,
   getNestedValue,
@@ -83,10 +87,18 @@ function Table<T extends TableRowData = TableRowData>({
   "aria-describedby": ariaDescribedBy,
   "data-testid": testId = "react-pro-table",
   ...legacyProps
-}: TableProps<T> & any) {
+}: TableProps<T> & { columnDisplayNames?: Record<string, string> }) {
   // Merge with default configurations
   const mergedLocale = { ...defaultLocale, ...locale };
   const mergedTheme = { ...defaultTheme, ...theme };
+  const themeStyles = {
+    "--primary-color": mergedTheme.primaryColor,
+    "--primary-hover-color": mergedTheme.primaryColor,
+    "--border-color": mergedTheme.borderColor,
+    "--header-bg-color": mergedTheme.headerBg,
+    "--row-hover-bg-color": mergedTheme.rowHoverBg,
+    "--selected-row-bg-color": mergedTheme.selectedRowBg,
+  } as React.CSSProperties;
 
   const [columnWidths, setColumnWidths] = useLocalStorage<
     Record<string, number>
@@ -100,9 +112,12 @@ function Table<T extends TableRowData = TableRowData>({
     {}
   );
   const [isMobile, setIsMobile] = useState(false);
+  const draggedColumnKey = useRef<string | null>(null);
 
-  const { sortedData, sortConfig, handleSort, resetSort, setSortConfig } =
-    useTableSort(data, initialSortConfig);
+  const { sortedData, sortConfig, handleSort } = useTableSort(
+    data,
+    initialSortConfig
+  );
 
   const {
     filteredData,
@@ -113,8 +128,6 @@ function Table<T extends TableRowData = TableRowData>({
     clearAllFilters,
     setGlobalSearchTerm,
   } = useTableFilter(sortedData, initialFilterConfig);
-
-  const debouncedGlobalSearch = useDebounce(globalSearchTerm, 300);
 
   const {
     paginatedData,
@@ -138,9 +151,9 @@ function Table<T extends TableRowData = TableRowData>({
 
   //Legacy props support for backward compatibility
   useEffect(() => {
-    if (legacyProps.columns && legacyProps.columnDisplayNames) {
+    if (legacyProps.columnDisplayNames) {
       console.warn(
-        "Using legacy columns prop. Please migrate to new columns format."
+        "columnDisplayNames is deprecated. Use column titles instead."
       );
     }
   }, [legacyProps]);
@@ -162,9 +175,13 @@ function Table<T extends TableRowData = TableRowData>({
     }
   }, [selection?.selectedKeys, selection?.selectedRows, rowSelection]);
 
+  useEffect(() => {
+    onPaginationChange?.({ current, pageSize });
+  }, [current, pageSize, onPaginationChange]);
+
   //Column management
   const processedColumns = useMemo(() => {
-    let processed = columns.map((col: TableColumn<T>) => ({
+    let processed: TableColumn<T>[] = columns.map((col: TableColumn<T>) => ({
       ...col,
       width: columnWidths[col.key] || col.width,
     }));
@@ -211,7 +228,7 @@ function Table<T extends TableRowData = TableRowData>({
   }, []);
 
   const handleExportData = useCallback(() => {
-    if (!onExport && !exportConfig) {
+    if (!onExport) {
       // Default CSV export
       const exportColumns =
         exportConfig?.columns ||
@@ -241,11 +258,43 @@ function Table<T extends TableRowData = TableRowData>({
   }, [onExport, exportConfig, processedColumns, filteredData]);
 
   const handleColumnResize = useCallback(
-    (columnKey: string, width: number) => {
-      setColumnWidths((prev) => ({ ...prev, [columnKey]: width }));
-      onColumnResize?.(columnKey, width);
+    (event: React.MouseEvent<HTMLButtonElement>, column: TableColumn<T>) => {
+      if (!resizable && !column.resizable) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      const startX = event.clientX;
+      const startWidth =
+        columnWidths[column.key] ??
+        event.currentTarget.parentElement?.getBoundingClientRect().width ??
+        0;
+      let width = startWidth;
+
+      const handleMouseMove = (moveEvent: MouseEvent) => {
+        width = Math.max(
+          column.minWidth ?? 40,
+          Math.min(
+            column.maxWidth ?? Number.POSITIVE_INFINITY,
+            startWidth + moveEvent.clientX - startX
+          )
+        );
+        setColumnWidths((previous) => ({
+          ...previous,
+          [column.key]: width,
+        }));
+      };
+
+      const handleMouseUp = () => {
+        window.removeEventListener("mousemove", handleMouseMove);
+        window.removeEventListener("mouseup", handleMouseUp);
+        onColumnResize?.(column.key, width);
+      };
+
+      window.addEventListener("mousemove", handleMouseMove);
+      window.addEventListener("mouseup", handleMouseUp);
     },
-    [setColumnWidths, onColumnResize]
+    [columnWidths, onColumnResize, resizable, setColumnWidths]
   );
 
   // Render helpers
@@ -312,7 +361,36 @@ function Table<T extends TableRowData = TableRowData>({
   const renderHeaderCell = (column: TableColumn<T>) => (
     <th
       key={column.key}
-      className={`${styles.tableHeader} ${column.fixed ? styles.stickyColumn : ""}`}
+      className={`${styles.tableHeader} ${stickyColumns && column.fixed ? styles.stickyColumn : ""}`}
+      draggable={reorderable}
+      onDragStart={() => {
+        draggedColumnKey.current = column.key;
+      }}
+      onDragOver={(event) => {
+        if (reorderable) event.preventDefault();
+      }}
+      onDrop={(event) => {
+        event.preventDefault();
+        const sourceKey = draggedColumnKey.current;
+        draggedColumnKey.current = null;
+        if (!reorderable || !sourceKey || sourceKey === column.key) return;
+
+        const nextOrder = columnOrder.filter((key) =>
+          processedColumns.some((item) => item.key === key)
+        );
+        const sourceIndex = nextOrder.indexOf(sourceKey);
+        const targetIndex = nextOrder.indexOf(column.key);
+        if (sourceIndex < 0 || targetIndex < 0) return;
+
+        nextOrder.splice(sourceIndex, 1);
+        nextOrder.splice(targetIndex, 0, sourceKey);
+        setColumnOrder(nextOrder);
+        onColumnReorder?.(
+          nextOrder
+            .map((key) => processedColumns.find((item) => item.key === key))
+            .filter((item): item is TableColumn<T> => item !== undefined)
+        );
+      }}
       style={{
         width: column.width,
         minWidth: column.minWidth,
@@ -326,8 +404,11 @@ function Table<T extends TableRowData = TableRowData>({
         <span className={styles.headerTitle}>{column.title}</span>
         {renderSortIcon(column)}
         {column.filterable && (
-          <MdFilterList
-            className={`${styles.filterIcon} ${filterConfig.some((f) => f.key === column.key) ? styles.filterIconActive : ""}`}
+          <button
+            type="button"
+            className={styles.filterButton}
+            aria-label={`Filter ${column.title}`}
+            aria-expanded={Boolean(filterVisible[column.key])}
             onClick={(e) => {
               e.stopPropagation();
               setFilterVisible((prev) => ({
@@ -335,7 +416,11 @@ function Table<T extends TableRowData = TableRowData>({
                 [column.key]: !prev[column.key],
               }));
             }}
-          />
+          >
+            <MdFilterList
+              className={`${styles.filterIcon} ${filterConfig.some((f) => f.key === column.key) ? styles.filterIconActive : ""}`}
+            />
+          </button>
         )}
       </div>
       {filterVisible[column.key] && (
@@ -347,6 +432,15 @@ function Table<T extends TableRowData = TableRowData>({
           }
           onClear={() => clearFilter(column.key)}
           locale={mergedLocale}
+        />
+      )}
+      {(resizable || column.resizable) && (
+        <button
+          type="button"
+          className={styles.columnResizeHandle}
+          aria-label={`Resize ${column.title} column`}
+          onMouseDown={(event) => handleColumnResize(event, column)}
+          onClick={(event) => event.stopPropagation()}
         />
       )}
     </th>
@@ -362,7 +456,7 @@ function Table<T extends TableRowData = TableRowData>({
     return (
       <td
         key={column.key}
-        className={`${styles.tableCell} ${column.fixed ? styles.stickyColumn : ""}`}
+        className={`${styles.tableCell} ${stickyColumns && column.fixed ? styles.stickyColumn : ""}`}
         style={{
           textAlign: column.align || "left",
           ...column.cellStyle,
@@ -527,7 +621,14 @@ function Table<T extends TableRowData = TableRowData>({
   return (
     <div
       className={styles.tableContainer}
-      style={{ ...containerStyle, ...mergedTheme }}
+      style={{
+        ...containerStyle,
+        borderColor: mergedTheme.borderColor,
+        borderRadius: mergedTheme.borderRadius,
+        boxShadow: mergedTheme.boxShadow,
+        fontFamily: mergedTheme.fontFamily,
+        ...themeStyles,
+      }}
       data-testid={testId}
       aria-label={ariaLabel}
       aria-describedby={ariaDescribedBy}
@@ -625,7 +726,7 @@ function Table<T extends TableRowData = TableRowData>({
                   {actions.length > 0 && (
                     <td className={styles.tableCell}>
                       <div className={styles.actionsContainer}>
-                        {actions.map((action: any) => (
+                        {actions.map((action) => (
                           <button
                             key={action.key}
                             className={`${styles.actionButton} ${styles[`actionButton${action.type || "default"}`]}`}

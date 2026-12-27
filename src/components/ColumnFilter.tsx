@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { MdClose, MdCheck, MdDateRange } from "react-icons/md";
+import { MdClose, MdCheck } from "react-icons/md";
 import { TableColumn, LocaleConfig } from "../types";
 import styles from "../styles/ColumnFilter.module.css";
 
@@ -44,11 +44,12 @@ export const ColumnFilter: React.FC<ColumnFilterProps> = ({
       case "select":
         return (
           <select
+            aria-label={`Filter ${column.title}`}
             value={localValue}
             onChange={(e) => setLocalValue(e.target.value)}
             className={styles.filterSelect}
           >
-            <option value="">All</option>
+            <option value="">{locale.clearFilter}</option>
             {column.filterOptions?.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}
@@ -61,9 +62,10 @@ export const ColumnFilter: React.FC<ColumnFilterProps> = ({
         return (
           <input
             type="number"
+            aria-label={`Filter ${column.title}`}
             value={localValue}
             onChange={(e) => setLocalValue(e.target.value)}
-            placeholder="Enter number..."
+            placeholder={locale.filterPlaceholder}
             className={styles.filterInput}
           />
         );
@@ -73,6 +75,7 @@ export const ColumnFilter: React.FC<ColumnFilterProps> = ({
           <div className={styles.dateRangeContainer}>
             <input
               type="date"
+              aria-label={`${column.title} start date filter`}
               value={dateRange[0]}
               onChange={(e) => setDateRange([e.target.value, dateRange[1]])}
               className={styles.dateInput}
@@ -80,6 +83,7 @@ export const ColumnFilter: React.FC<ColumnFilterProps> = ({
             <span className={styles.dateSeparator}>to</span>
             <input
               type="date"
+              aria-label={`${column.title} end date filter`}
               value={dateRange[1]}
               onChange={(e) => setDateRange([dateRange[0], e.target.value])}
               className={styles.dateInput}
@@ -91,9 +95,10 @@ export const ColumnFilter: React.FC<ColumnFilterProps> = ({
         return (
           <input
             type="text"
+            aria-label={`Filter ${column.title}`}
             value={localValue}
             onChange={(e) => setLocalValue(e.target.value)}
-            placeholder={`Filter ${column.title.toLowerCase()}...`}
+            placeholder={`${locale.filterPlaceholder} ${column.title.toLowerCase()}...`}
             className={styles.filterInput}
           />
         );
@@ -110,6 +115,8 @@ export const ColumnFilter: React.FC<ColumnFilterProps> = ({
 
         <div className={styles.filterActions}>
           <button
+            type="button"
+            aria-label={`Apply ${column.title} filter`}
             onClick={handleApply}
             className={styles.applyButton}
             title="Apply Filter"
@@ -117,9 +124,11 @@ export const ColumnFilter: React.FC<ColumnFilterProps> = ({
             <MdCheck size={18} />
           </button>
           <button
+            type="button"
+            aria-label={`Clear ${column.title} filter`}
             onClick={handleClear}
             className={styles.clearButton}
-            title="Clear Filter"
+            title={locale.clearFilter}
           >
             <MdClose size={18} />
           </button>

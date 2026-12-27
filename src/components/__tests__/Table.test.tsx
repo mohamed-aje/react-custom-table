@@ -1,5 +1,11 @@
 import React from "react";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Table from "../Table";
 import { TableColumn } from "../../types";
@@ -151,7 +157,7 @@ describe("Table Component", () => {
       const searchInput = screen.getByTestId("clearable-table-global-search");
       await user.type(searchInput, "John");
 
-      const clearButton = screen.getByRole("button");
+      const clearButton = screen.getByTestId("clearable-table-clear-filters");
       await user.click(clearButton);
 
       expect(searchInput).toHaveValue("");
@@ -172,6 +178,9 @@ describe("Table Component", () => {
 
       const pagination = screen.getByTestId("paginated-table-pagination");
       expect(pagination).toBeInTheDocument();
+      expect(
+        screen.getByRole("combobox", { name: "Items per page" })
+      ).toBeInTheDocument();
 
       // Should show 2 out of 3 rows on first page
       const rows = screen.getAllByRole("row");
@@ -193,6 +202,83 @@ describe("Table Component", () => {
 
       // Should show the remaining 1 row on second page
       expect(screen.getByText("Mike Johnson")).toBeInTheDocument();
+    });
+
+    it("notifies when the current page changes", async () => {
+      const onPaginationChange = jest.fn();
+
+      render(
+        <Table
+          columns={mockColumns}
+          data={mockData}
+          pagination={{ pageSize: 2 }}
+          onPaginationChange={onPaginationChange}
+          data-testid="pagination-callback-table"
+        />
+      );
+
+      await user.click(
+        screen.getByTestId("pagination-callback-table-pagination-next")
+      );
+
+      expect(onPaginationChange).toHaveBeenLastCalledWith({
+        current: 2,
+        pageSize: 2,
+      });
+    });
+  });
+
+  describe("Column management", () => {
+    it("notifies when columns are reordered", () => {
+      const onColumnReorder = jest.fn();
+
+      render(
+        <Table
+          columns={mockColumns}
+          data={mockData}
+          reorderable
+          onColumnReorder={onColumnReorder}
+          data-testid="reorder-table"
+        />
+      );
+
+      const idHeader = screen.getByText("ID").closest("th");
+      const nameHeader = screen.getByText("Name").closest("th");
+
+      fireEvent.dragStart(nameHeader!);
+      fireEvent.dragOver(idHeader!);
+      fireEvent.drop(idHeader!);
+
+      expect(onColumnReorder).toHaveBeenCalledWith([
+        mockColumns[1],
+        mockColumns[0],
+        mockColumns[2],
+        mockColumns[3],
+      ]);
+    });
+
+    it("notifies when a column is resized", () => {
+      const onColumnResize = jest.fn();
+
+      render(
+        <Table
+          columns={mockColumns}
+          data={mockData}
+          resizable
+          onColumnResize={onColumnResize}
+          data-testid="resize-table"
+        />
+      );
+
+      const resizeHandle = screen.getByRole("button", {
+        name: "Resize Name column",
+      });
+
+      fireEvent.mouseDown(resizeHandle, { clientX: 0 });
+      fireEvent.mouseMove(window, { clientX: 80 });
+      fireEvent.mouseUp(window);
+
+      expect(onColumnResize).toHaveBeenCalledWith("name", 80);
     });
   });
 
@@ -316,6 +402,37 @@ describe("Table Component", () => {
       // Test tab navigation
       await user.tab();
       expect(document.activeElement).toBeInTheDocument();
+    });
+
+    it("labels column filter controls", async () => {
+      render(<Table columns={mockColumns} data={mockData} />);
+
+      await user.click(screen.getByRole("button", { name: "Filter Name" }));
+
+      expect(
+        screen.getByRole("textbox", { name: "Filter Name" })
+      ).toBeInTheDocument();
+      expect(
+        within(screen.getByRole("columnheader", { name: /Name/ })).getByRole(
+          "button",
+          { name: "Filter Name" }
+        )
+      ).toHaveAttribute("aria-expanded", "true");
+    });
+
+    it("applies custom theme colors to table styles", () => {
+      render(
+        <Table
+          columns={mockColumns}
+          data={mockData}
+          theme={{ primaryColor: "#6941c6", headerBg: "#f4f3ff" }}
+          data-testid="themed-table"
+        />
+      );
+
+      const table = screen.getByTestId("themed-table");
+      expect(table.style.getPropertyValue("--primary-color")).toBe("#6941c6");
+      expect(table.style.getPropertyValue("--header-bg-color")).toBe("#f4f3ff");
     });
   });
 

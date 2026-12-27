@@ -6,7 +6,7 @@ Thank you for your interest in contributing to React Pro Table! This guide will 
 
 ### Prerequisites
 
-- Node.js 16+ 
+- Node.js 22.22.3+ or 24.15+
 - npm or yarn
 - Git
 
@@ -14,11 +14,11 @@ Thank you for your interest in contributing to React Pro Table! This guide will 
 
 ```bash
 # Clone the repository
-git clone https://github.com/mohamed-aje/react-pro-tablex
-cd react-pro-tablex
+git clone https://github.com/mohamed-aje/react-custom-table
+cd react-custom-table
 
 # Install dependencies
-npm install
+npm ci
 
 # Start development server
 npm run dev
@@ -28,6 +28,12 @@ npm test
 
 # Run linting
 npm run lint
+
+# Check TypeScript
+npm run type-check
+
+# Run Storybook
+npm run storybook
 
 # Format code
 npm run format
@@ -48,9 +54,9 @@ src/
 ├── types/             # TypeScript definitions
 └── index.ts           # Main exports
 
-examples/              # Usage examples
-tests/                # Test files
-docs/                 # Documentation
+src/components/__tests__/ # Component tests
+.storybook/           # Storybook configuration and interactive examples
+.storybook/stories/   # Table showcase stories
 ```
 
 ## 🧪 Testing

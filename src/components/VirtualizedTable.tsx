@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { FixedSizeList as List } from "react-window";
+import { FixedSizeList as List, ListChildComponentProps } from "react-window";
 import { TableColumn, TableRowData, LocaleConfig, ThemeConfig } from "../types";
 import { getNestedValue } from "../hooks";
 import styles from "../styles/VirtualizedTable.module.css";
@@ -14,16 +14,16 @@ export interface VirtualizedTableProps<T extends TableRowData = TableRowData> {
   testId?: string;
 }
 
-interface RowProps {
-  index: number;
-  style: React.CSSProperties;
-  data: {
-    items: any[];
-    columns: TableColumn[];
-  };
+interface RowData<T> {
+  items: T[];
+  columns: TableColumn<T>[];
 }
 
-const Row: React.FC<RowProps> = ({ index, style, data }) => {
+function Row<T extends TableRowData>({
+  index,
+  style,
+  data,
+}: ListChildComponentProps<RowData<T>>) {
   const { items, columns } = data;
   const record = items[index];
 
@@ -53,9 +53,9 @@ const Row: React.FC<RowProps> = ({ index, style, data }) => {
       })}
     </div>
   );
-};
+}
 
-export const VirtualizedTable: React.FC<VirtualizedTableProps> = ({
+export function VirtualizedTable<T extends TableRowData = TableRowData>({
   data,
   columns,
   rowHeight,
@@ -63,7 +63,7 @@ export const VirtualizedTable: React.FC<VirtualizedTableProps> = ({
   locale,
   theme,
   testId = "virtualized-table",
-}) => {
+}: VirtualizedTableProps<T>) {
   const itemData = useMemo(
     () => ({
       items: data,
@@ -84,7 +84,16 @@ export const VirtualizedTable: React.FC<VirtualizedTableProps> = ({
   }
 
   return (
-    <div className={styles.virtualizedContainer} data-testid={testId}>
+    <div
+      className={styles.virtualizedContainer}
+      style={{
+        borderColor: theme.borderColor,
+        borderRadius: theme.borderRadius,
+        boxShadow: theme.boxShadow,
+        fontFamily: theme.fontFamily,
+      }}
+      data-testid={testId}
+    >
       {/* Header */}
       <div className={styles.virtualizedHeader}>
         {itemData.columns.map((column) => (
@@ -94,6 +103,7 @@ export const VirtualizedTable: React.FC<VirtualizedTableProps> = ({
             style={{
               width: column.width || "auto",
               textAlign: column.align || "left",
+              backgroundColor: theme.headerBg,
             }}
           >
             {column.title}
@@ -102,7 +112,7 @@ export const VirtualizedTable: React.FC<VirtualizedTableProps> = ({
       </div>
 
       {/* Virtual List */}
-      <List
+      <List<RowData<T>>
         height={height}
         width="100%"
         itemCount={data.length}
@@ -114,4 +124,4 @@ export const VirtualizedTable: React.FC<VirtualizedTableProps> = ({
       </List>
     </div>
   );
-};
+}

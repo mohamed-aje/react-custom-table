@@ -9,5 +9,5 @@ export interface VirtualizedTableProps<T extends TableRowData = TableRowData> {
     theme: ThemeConfig;
     testId?: string;
 }
-export declare const VirtualizedTable: React.FC<VirtualizedTableProps>;
+export declare function VirtualizedTable<T extends TableRowData = TableRowData>({ data, columns, rowHeight, height, locale, theme, testId, }: VirtualizedTableProps<T>): React.JSX.Element;
 //# sourceMappingURL=VirtualizedTable.d.ts.map

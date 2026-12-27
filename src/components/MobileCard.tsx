@@ -23,7 +23,7 @@ export interface MobileCardProps<T extends TableRowData = TableRowData> {
   testId?: string;
 }
 
-export const MobileCard: React.FC<MobileCardProps> = ({
+export function MobileCard<T extends TableRowData = TableRowData>({
   data,
   columns,
   actions = [],
@@ -32,8 +32,8 @@ export const MobileCard: React.FC<MobileCardProps> = ({
   theme,
   onRowClick,
   testId = "mobile-card",
-}) => {
-  const renderCardContent = (record: any, index: number) => (
+}: MobileCardProps<T>) {
+  const renderCardContent = (record: T, index: number) => (
     <div
       key={index}
       className={styles.card}
@@ -111,8 +111,17 @@ export const MobileCard: React.FC<MobileCardProps> = ({
   }
 
   return (
-    <div className={styles.mobileCardContainer} data-testid={testId}>
+    <div
+      className={styles.mobileCardContainer}
+      style={{
+        borderColor: theme.borderColor,
+        borderRadius: theme.borderRadius,
+        boxShadow: theme.boxShadow,
+        fontFamily: theme.fontFamily,
+      }}
+      data-testid={testId}
+    >
       {data.map(renderCardContent)}
     </div>
   );
-};
+}

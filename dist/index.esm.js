@@ -1,22 +1,13 @@
 import { jsxs, jsx } from 'react/jsx-runtime';
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { MdFirstPage, MdNavigateBefore, MdNavigateNext, MdLastPage, MdCheck, MdClose, MdRefresh, MdClear, MdFileDownload, MdFilterList, MdCheckBox, MdIndeterminateCheckBox, MdCheckBoxOutlineBlank, MdUnfoldMore, MdArrowUpward, MdArrowDownward, MdContentCopy } from 'react-icons/md';
 import { Tooltip } from 'react-tooltip';
 import { FixedSizeList } from 'react-window';
 
-function _OverloadYield(e, d) {
-  this.v = e, this.k = d;
-}
 function _arrayLikeToArray(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
-}
-function _arrayWithHoles(r) {
-  if (Array.isArray(r)) return r;
-}
-function _arrayWithoutHoles(r) {
-  if (Array.isArray(r)) return _arrayLikeToArray(r);
 }
 function asyncGeneratorStep(n, t, e, r, o, a, c) {
   try {
@@ -43,11 +34,11 @@ function _asyncToGenerator(n) {
     });
   };
 }
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e) {
-      t && (r = t);
+function _createForOfIteratorHelper(r, t) {
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (!e) {
+    if (Array.isArray(r) || (e = _unsupportedIterableToArray(r)) || t) {
+      e && (r = e);
       var n = 0,
         F = function () {};
       return {
@@ -70,23 +61,26 @@ function _createForOfIteratorHelper(r, e) {
   }
   var o,
     a = true,
-    u = false;
+    i = false;
   return {
     s: function () {
-      t = t.call(r);
+      e = e.call(r);
     },
     n: function () {
-      var r = t.next();
+      var r = e.next();
       return a = r.done, r;
     },
     e: function (r) {
-      u = true, o = r;
+      i = true, o = r;
     },
     f: function () {
       try {
-        a || null == t.return || t.return();
+        if (!a) {
+          var r = e.return;
+          if (null != r && (r = r.call(e), Object(r) !== r)) throw TypeError("iterator result is not an object");
+        }
       } finally {
-        if (u) throw o;
+        if (i) throw o;
       }
     }
   };
@@ -100,30 +94,36 @@ function _defineProperty(e, r, t) {
   }) : e[r] = t, e;
 }
 function _iterableToArray(r) {
-  if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r);
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value);
+    return o;
+  }
 }
 function _iterableToArrayLimit(r, l) {
   var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r;
   if (null != t) {
     var e,
       n,
       i,
-      u,
-      a = [],
-      f = true,
-      o = false;
+      a,
+      o = [],
+      u = true,
+      f = false;
     try {
-      if (i = (t = t.call(r)).next, 0 === l) ; else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0);
+      if (i = (t = t.call(r)).next, 0 === l) ; else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0);
     } catch (r) {
-      o = true, n = r;
+      f = true, n = r;
     } finally {
       try {
-        if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return;
+        if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return;
       } finally {
-        if (o) throw n;
+        if (f) throw n;
       }
     }
-    return a;
+    return o;
   }
 }
 function _nonIterableRest() {
@@ -214,7 +214,7 @@ function _regenerator() {
       return function (o, p, l) {
         if (f > 1) throw TypeError("Generator is already running");
         for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) {
-          i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u);
+          i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u);
           try {
             if (f = 2, i) {
               if (c || (o = "next"), t = i[o]) {
@@ -260,45 +260,6 @@ function _regenerator() {
     };
   })();
 }
-function _regeneratorAsync(n, e, r, t, o) {
-  var a = _regeneratorAsyncGen(n, e, r, t, o);
-  return a.next().then(function (n) {
-    return n.done ? n.value : a.next();
-  });
-}
-function _regeneratorAsyncGen(r, e, t, o, n) {
-  return new _regeneratorAsyncIterator(_regenerator().w(r, e, t, o), n || Promise);
-}
-function _regeneratorAsyncIterator(t, e) {
-  function n(r, o, i, f) {
-    try {
-      var c = t[r](o),
-        u = c.value;
-      return u instanceof _OverloadYield ? e.resolve(u.v).then(function (t) {
-        n("next", t, i, f);
-      }, function (t) {
-        n("throw", t, i, f);
-      }) : e.resolve(u).then(function (t) {
-        c.value = t, i(c);
-      }, function (t) {
-        return n("throw", t, i, f);
-      });
-    } catch (t) {
-      f(t);
-    }
-  }
-  var r;
-  this.next || (_regeneratorDefine(_regeneratorAsyncIterator.prototype), _regeneratorDefine(_regeneratorAsyncIterator.prototype, "function" == typeof Symbol && Symbol.asyncIterator || "@asyncIterator", function () {
-    return this;
-  })), _regeneratorDefine(this, "_invoke", function (t, o, i) {
-    function f() {
-      return new e(function (e, r) {
-        n(t, i, e, r);
-      });
-    }
-    return r = r ? r.then(f, f) : f();
-  }, true);
-}
 function _regeneratorDefine(e, r, n, t) {
   var i = Object.defineProperty;
   try {
@@ -320,47 +281,17 @@ function _regeneratorDefine(e, r, n, t) {
     }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2));
   }, _regeneratorDefine(e, r, n, t);
 }
-function _regeneratorKeys(e) {
-  var n = Object(e),
-    r = [];
-  for (var t in n) r.unshift(t);
-  return function e() {
-    for (; r.length;) if ((t = r.pop()) in n) return e.value = t, e.done = false, e;
-    return e.done = true, e;
-  };
-}
-function _regeneratorValues(e) {
-  if (null != e) {
-    var t = e["function" == typeof Symbol && Symbol.iterator || "@@iterator"],
-      r = 0;
-    if (t) return t.call(e);
-    if ("function" == typeof e.next) return e;
-    if (!isNaN(e.length)) return {
-      next: function () {
-        return e && r >= e.length && (e = void 0), {
-          value: e && e[r++],
-          done: !e
-        };
-      }
-    };
-  }
-  throw new TypeError(typeof e + " is not iterable");
-}
 function _slicedToArray(r, e) {
-  return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
 }
 function _toConsumableArray(r) {
-  return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread();
+  var a = _iterableToArray(r);
+  return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread();
 }
-function _toPrimitive(t, r) {
-  if ("object" != typeof t || !t) return t;
-  var e = t[Symbol.toPrimitive];
-  if (void 0 !== e) {
-    var i = e.call(t, r);
-    if ("object" != typeof i) return i;
-    throw new TypeError("@@toPrimitive must return a primitive value.");
-  }
-  return ("string" === r ? String : Number)(t);
+function _toPrimitive(t, e) {
+  if ("object" != typeof t && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
 function _toPropertyKey(t) {
   var i = _toPrimitive(t, "string");
@@ -372,74 +303,6 @@ function _unsupportedIterableToArray(r, a) {
     var t = {}.toString.call(r).slice(8, -1);
     return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
   }
-}
-function _regeneratorRuntime() {
-
-  var r = _regenerator(),
-    e = r.m(_regeneratorRuntime),
-    t = (Object.getPrototypeOf ? Object.getPrototypeOf(e) : e.__proto__).constructor;
-  function n(r) {
-    var e = "function" == typeof r && r.constructor;
-    return !!e && (e === t || "GeneratorFunction" === (e.displayName || e.name));
-  }
-  var o = {
-    throw: 1,
-    return: 2,
-    break: 3,
-    continue: 3
-  };
-  function a(r) {
-    var e, t;
-    return function (n) {
-      e || (e = {
-        stop: function () {
-          return t(n.a, 2);
-        },
-        catch: function () {
-          return n.v;
-        },
-        abrupt: function (r, e) {
-          return t(n.a, o[r], e);
-        },
-        delegateYield: function (r, o, a) {
-          return e.resultName = o, t(n.d, _regeneratorValues(r), a);
-        },
-        finish: function (r) {
-          return t(n.f, r);
-        }
-      }, t = function (r, t, o) {
-        n.p = e.prev, n.n = e.next;
-        try {
-          return r(t, o);
-        } finally {
-          e.next = n.n;
-        }
-      }), e.resultName && (e[e.resultName] = n.v, e.resultName = void 0), e.sent = n.v, e.next = n.n;
-      try {
-        return r.call(this, e);
-      } finally {
-        n.p = e.prev, n.n = e.next;
-      }
-    };
-  }
-  return (_regeneratorRuntime = function () {
-    return {
-      wrap: function (e, t, n, o) {
-        return r.w(a(e), t, n, o && o.reverse());
-      },
-      isGeneratorFunction: n,
-      mark: r.m,
-      awrap: function (r, e) {
-        return new _OverloadYield(r, e);
-      },
-      AsyncIterator: _regeneratorAsyncIterator,
-      async: function (r, e, t, o, u) {
-        return (n(e) ? _regeneratorAsyncGen : _regeneratorAsync)(a(r), e, t, o, u);
-      },
-      keys: _regeneratorKeys,
-      values: _regeneratorValues
-    };
-  })();
 }
 
 /**
@@ -477,7 +340,7 @@ var defaultLocale = {
  * Default theme configuration
  */
 var defaultTheme = {
-  primaryColor: "#3498db",
+  primaryColor: "#1d4ed8",
   borderColor: "#e1e8ed",
   headerBg: "#f8fafc",
   rowHoverBg: "#f1f5f9",
@@ -906,7 +769,7 @@ var exportUtils = {
   }
 };
 
-var styles$4 = {"paginationContainer":"Pagination-module_paginationContainer__zKrKX","totalInfo":"Pagination-module_totalInfo__oEuXo","paginationControls":"Pagination-module_paginationControls__vJdRi","pageButton":"Pagination-module_pageButton__J5g8l","disabled":"Pagination-module_disabled__wxTqn","pageNumbers":"Pagination-module_pageNumbers__U6yA3","pageNumber":"Pagination-module_pageNumber__8FV1g","active":"Pagination-module_active__2AofC","pageSizeChanger":"Pagination-module_pageSizeChanger__Vskmq","pageSizeSelect":"Pagination-module_pageSizeSelect__BI5oT","quickJumper":"Pagination-module_quickJumper__fi69f","jumpInput":"Pagination-module_jumpInput__ER8cC"};
+var modules_a3d40e77 = {"paginationContainer":"Pagination_module_paginationContainer__056667d3","totalInfo":"Pagination_module_totalInfo__056667d3","paginationControls":"Pagination_module_paginationControls__056667d3","pageButton":"Pagination_module_pageButton__056667d3","disabled":"Pagination_module_disabled__056667d3","pageNumbers":"Pagination_module_pageNumbers__056667d3","pageNumber":"Pagination_module_pageNumber__056667d3","active":"Pagination_module_active__056667d3","pageSizeChanger":"Pagination_module_pageSizeChanger__056667d3","pageSizeSelect":"Pagination_module_pageSizeSelect__056667d3","quickJumper":"Pagination_module_quickJumper__056667d3","jumpInput":"Pagination_module_jumpInput__056667d3"};
 
 var Pagination = function Pagination(_ref) {
   var current = _ref.current,
@@ -932,7 +795,7 @@ var Pagination = function Pagination(_ref) {
       return showTotal(total, [startIndex, endIndex]);
     }
     return jsxs("span", {
-      className: styles$4.totalInfo,
+      className: modules_a3d40e77.totalInfo,
       children: ["Showing ", startIndex, " to ", endIndex, " of ", total, " entries"]
     });
   };
@@ -946,7 +809,7 @@ var Pagination = function Pagination(_ref) {
     }
     var _loop = function _loop(i) {
       pages.push(jsx("button", {
-        className: "".concat(styles$4.pageNumber, " ").concat(i === current ? styles$4.active : ""),
+        className: "".concat(modules_a3d40e77.pageNumber, " ").concat(i === current ? modules_a3d40e77.active : ""),
         onClick: function onClick() {
           return onChange(i);
         },
@@ -961,12 +824,12 @@ var Pagination = function Pagination(_ref) {
   };
   if (totalPages <= 1) return null;
   return jsxs("div", {
-    className: styles$4.paginationContainer,
+    className: modules_a3d40e77.paginationContainer,
     "data-testid": testId,
     children: [renderTotal(), jsxs("div", {
-      className: styles$4.paginationControls,
+      className: modules_a3d40e77.paginationControls,
       children: [jsx("button", {
-        className: "".concat(styles$4.pageButton, " ").concat(current === 1 ? styles$4.disabled : ""),
+        className: "".concat(modules_a3d40e77.pageButton, " ").concat(current === 1 ? modules_a3d40e77.disabled : ""),
         onClick: function onClick() {
           return onChange(1);
         },
@@ -975,7 +838,7 @@ var Pagination = function Pagination(_ref) {
         title: "First Page",
         children: jsx(MdFirstPage, {})
       }), jsxs("button", {
-        className: "".concat(styles$4.pageButton, " ").concat(current === 1 ? styles$4.disabled : ""),
+        className: "".concat(modules_a3d40e77.pageButton, " ").concat(current === 1 ? modules_a3d40e77.disabled : ""),
         onClick: function onClick() {
           return onChange(current - 1);
         },
@@ -984,10 +847,10 @@ var Pagination = function Pagination(_ref) {
         title: locale.pagination.previous,
         children: [jsx(MdNavigateBefore, {}), locale.pagination.previous]
       }), jsx("div", {
-        className: styles$4.pageNumbers,
+        className: modules_a3d40e77.pageNumbers,
         children: renderPageNumbers()
       }), jsxs("button", {
-        className: "".concat(styles$4.pageButton, " ").concat(current === totalPages ? styles$4.disabled : ""),
+        className: "".concat(modules_a3d40e77.pageButton, " ").concat(current === totalPages ? modules_a3d40e77.disabled : ""),
         onClick: function onClick() {
           return onChange(current + 1);
         },
@@ -996,7 +859,7 @@ var Pagination = function Pagination(_ref) {
         title: locale.pagination.next,
         children: [locale.pagination.next, jsx(MdNavigateNext, {})]
       }), jsx("button", {
-        className: "".concat(styles$4.pageButton, " ").concat(current === totalPages ? styles$4.disabled : ""),
+        className: "".concat(modules_a3d40e77.pageButton, " ").concat(current === totalPages ? modules_a3d40e77.disabled : ""),
         onClick: function onClick() {
           return onChange(totalPages);
         },
@@ -1006,13 +869,14 @@ var Pagination = function Pagination(_ref) {
         children: jsx(MdLastPage, {})
       })]
     }), showSizeChanger && onPageSizeChange && jsx("div", {
-      className: styles$4.pageSizeChanger,
+      className: modules_a3d40e77.pageSizeChanger,
       children: jsx("select", {
+        "aria-label": locale.itemsPerPage,
         value: pageSize,
         onChange: function onChange(e) {
           return onPageSizeChange(Number(e.target.value));
         },
-        className: styles$4.pageSizeSelect,
+        className: modules_a3d40e77.pageSizeSelect,
         "data-testid": "".concat(testId, "-page-size"),
         children: [10, 25, 50, 100].map(function (size) {
           return jsxs("option", {
@@ -1022,14 +886,14 @@ var Pagination = function Pagination(_ref) {
         })
       })
     }), showQuickJumper && jsxs("div", {
-      className: styles$4.quickJumper,
+      className: modules_a3d40e77.quickJumper,
       children: [jsx("span", {
         children: "Go to"
       }), jsx("input", {
         type: "number",
         min: 1,
         max: totalPages,
-        className: styles$4.jumpInput,
+        className: modules_a3d40e77.jumpInput,
         onKeyPress: function onKeyPress(e) {
           if (e.key === "Enter") {
             var page = parseInt(e.target.value);
@@ -1045,14 +909,14 @@ var Pagination = function Pagination(_ref) {
   });
 };
 
-var styles$3 = {"filterContainer":"ColumnFilter-module_filterContainer__PYTU9","filterContent":"ColumnFilter-module_filterContent__fQtAr","filterInput":"ColumnFilter-module_filterInput__6got7","filterSelect":"ColumnFilter-module_filterSelect__sI3-I","dateRangeContainer":"ColumnFilter-module_dateRangeContainer__V8fkt","dateInput":"ColumnFilter-module_dateInput__GNxBa","dateSeparator":"ColumnFilter-module_dateSeparator__OPhly","filterActions":"ColumnFilter-module_filterActions__iE-1n","applyButton":"ColumnFilter-module_applyButton__khQMi","clearButton":"ColumnFilter-module_clearButton__PwPnP"};
+var modules_69f40c1c = {"filterContainer":"ColumnFilter_module_filterContainer__0b6f23d2","filterContent":"ColumnFilter_module_filterContent__0b6f23d2","filterInput":"ColumnFilter_module_filterInput__0b6f23d2","filterSelect":"ColumnFilter_module_filterSelect__0b6f23d2","dateRangeContainer":"ColumnFilter_module_dateRangeContainer__0b6f23d2","dateInput":"ColumnFilter_module_dateInput__0b6f23d2","dateSeparator":"ColumnFilter_module_dateSeparator__0b6f23d2","filterActions":"ColumnFilter_module_filterActions__0b6f23d2","applyButton":"ColumnFilter_module_applyButton__0b6f23d2","clearButton":"ColumnFilter_module_clearButton__0b6f23d2"};
 
 var ColumnFilter = function ColumnFilter(_ref) {
   var column = _ref.column,
     value = _ref.value,
     onChange = _ref.onChange,
-    onClear = _ref.onClear;
-    _ref.locale;
+    onClear = _ref.onClear,
+    locale = _ref.locale;
   var _useState = useState(value || ""),
     _useState2 = _slicedToArray(_useState, 2),
     localValue = _useState2[0],
@@ -1080,14 +944,15 @@ var ColumnFilter = function ColumnFilter(_ref) {
     switch (column.filterType) {
       case "select":
         return jsxs("select", {
+          "aria-label": "Filter ".concat(column.title),
           value: localValue,
           onChange: function onChange(e) {
             return setLocalValue(e.target.value);
           },
-          className: styles$3.filterSelect,
+          className: modules_69f40c1c.filterSelect,
           children: [jsx("option", {
             value: "",
-            children: "All"
+            children: locale.clearFilter
           }), (_a = column.filterOptions) === null || _a === void 0 ? void 0 : _a.map(function (option) {
             return jsx("option", {
               value: option.value,
@@ -1098,67 +963,75 @@ var ColumnFilter = function ColumnFilter(_ref) {
       case "number":
         return jsx("input", {
           type: "number",
+          "aria-label": "Filter ".concat(column.title),
           value: localValue,
           onChange: function onChange(e) {
             return setLocalValue(e.target.value);
           },
-          placeholder: "Enter number...",
-          className: styles$3.filterInput
+          placeholder: locale.filterPlaceholder,
+          className: modules_69f40c1c.filterInput
         });
       case "dateRange":
         return jsxs("div", {
-          className: styles$3.dateRangeContainer,
+          className: modules_69f40c1c.dateRangeContainer,
           children: [jsx("input", {
             type: "date",
+            "aria-label": "".concat(column.title, " start date filter"),
             value: dateRange[0],
             onChange: function onChange(e) {
               return setDateRange([e.target.value, dateRange[1]]);
             },
-            className: styles$3.dateInput
+            className: modules_69f40c1c.dateInput
           }), jsx("span", {
-            className: styles$3.dateSeparator,
+            className: modules_69f40c1c.dateSeparator,
             children: "to"
           }), jsx("input", {
             type: "date",
+            "aria-label": "".concat(column.title, " end date filter"),
             value: dateRange[1],
             onChange: function onChange(e) {
               return setDateRange([dateRange[0], e.target.value]);
             },
-            className: styles$3.dateInput
+            className: modules_69f40c1c.dateInput
           })]
         });
       default:
         return jsx("input", {
           type: "text",
+          "aria-label": "Filter ".concat(column.title),
           value: localValue,
           onChange: function onChange(e) {
             return setLocalValue(e.target.value);
           },
-          placeholder: "Filter ".concat(column.title.toLowerCase(), "..."),
-          className: styles$3.filterInput
+          placeholder: "".concat(locale.filterPlaceholder, " ").concat(column.title.toLowerCase(), "..."),
+          className: modules_69f40c1c.filterInput
         });
     }
   };
   return jsx("div", {
-    className: styles$3.filterContainer,
+    className: modules_69f40c1c.filterContainer,
     onClick: function onClick(e) {
       return e.stopPropagation();
     },
     children: jsxs("div", {
-      className: styles$3.filterContent,
+      className: modules_69f40c1c.filterContent,
       children: [renderFilterInput(), jsxs("div", {
-        className: styles$3.filterActions,
+        className: modules_69f40c1c.filterActions,
         children: [jsx("button", {
+          type: "button",
+          "aria-label": "Apply ".concat(column.title, " filter"),
           onClick: handleApply,
-          className: styles$3.applyButton,
+          className: modules_69f40c1c.applyButton,
           title: "Apply Filter",
           children: jsx(MdCheck, {
             size: 18
           })
         }), jsx("button", {
+          type: "button",
+          "aria-label": "Clear ".concat(column.title, " filter"),
           onClick: handleClear,
-          className: styles$3.clearButton,
-          title: "Clear Filter",
+          className: modules_69f40c1c.clearButton,
+          title: locale.clearFilter,
           children: jsx(MdClose, {
             size: 18
           })
@@ -1168,57 +1041,57 @@ var ColumnFilter = function ColumnFilter(_ref) {
   });
 };
 
-var styles$2 = {"mobileCardContainer":"MobileCard-module_mobileCardContainer__Q8Jex","card":"MobileCard-module_card__UDZER","cardSelection":"MobileCard-module_cardSelection__NFE5G","cardCheckbox":"MobileCard-module_cardCheckbox__WU3-E","cardBody":"MobileCard-module_cardBody__PyUSU","cardField":"MobileCard-module_cardField__X07Ke","cardLabel":"MobileCard-module_cardLabel__mbn7y","cardValue":"MobileCard-module_cardValue__wE8R-","cardActions":"MobileCard-module_cardActions__lft1B","cardActionButton":"MobileCard-module_cardActionButton__-eGdJ","cardActionButtonprimary":"MobileCard-module_cardActionButtonprimary__Icx3E","cardActionButtondanger":"MobileCard-module_cardActionButtondanger__FG-X4","cardActionButtonlink":"MobileCard-module_cardActionButtonlink__pNagZ","mobileEmptyState":"MobileCard-module_mobileEmptyState__4-m-0"};
+var modules_493f5509 = {"mobileCardContainer":"MobileCard_module_mobileCardContainer__26d45206","card":"MobileCard_module_card__26d45206","cardSelection":"MobileCard_module_cardSelection__26d45206","cardCheckbox":"MobileCard_module_cardCheckbox__26d45206","cardBody":"MobileCard_module_cardBody__26d45206","cardField":"MobileCard_module_cardField__26d45206","cardLabel":"MobileCard_module_cardLabel__26d45206","cardValue":"MobileCard_module_cardValue__26d45206","cardActions":"MobileCard_module_cardActions__26d45206","cardActionButton":"MobileCard_module_cardActionButton__26d45206","cardActionButtonprimary":"MobileCard_module_cardActionButtonprimary__26d45206","cardActionButtondanger":"MobileCard_module_cardActionButtondanger__26d45206","cardActionButtonlink":"MobileCard_module_cardActionButtonlink__26d45206","mobileEmptyState":"MobileCard_module_mobileEmptyState__26d45206"};
 
-var MobileCard = function MobileCard(_ref) {
+function MobileCard(_ref) {
   var data = _ref.data,
     columns = _ref.columns,
     _ref$actions = _ref.actions,
     actions = _ref$actions === void 0 ? [] : _ref$actions,
     selection = _ref.selection,
-    locale = _ref.locale;
-    _ref.theme;
-    var onRowClick = _ref.onRowClick,
+    locale = _ref.locale,
+    theme = _ref.theme,
+    onRowClick = _ref.onRowClick,
     _ref$testId = _ref.testId,
     testId = _ref$testId === void 0 ? "mobile-card" : _ref$testId;
   var renderCardContent = function renderCardContent(record, index) {
     return jsxs("div", {
-      className: styles$2.card,
+      className: modules_493f5509.card,
       onClick: function onClick(e) {
         return onRowClick === null || onRowClick === void 0 ? void 0 : onRowClick(record, index, e);
       },
       "data-testid": "".concat(testId, "-item-").concat(index),
       children: [selection && jsx("div", {
-        className: styles$2.cardSelection,
+        className: modules_493f5509.cardSelection,
         children: jsx("input", {
           type: "checkbox",
           checked: selection.isSelected(record, index),
           onChange: function onChange(e) {
             return selection.handleSelect(record, index, e.target.checked);
           },
-          className: styles$2.cardCheckbox
+          className: modules_493f5509.cardCheckbox
         })
       }), jsx("div", {
-        className: styles$2.cardBody,
+        className: modules_493f5509.cardBody,
         children: columns.map(function (column) {
           if (column.hidden) return null;
           var value = column.dataIndex ? typeof column.dataIndex === "function" ? column.dataIndex(record, index) : getNestedValue(record, column.dataIndex) : record[column.key];
           return jsxs("div", {
-            className: styles$2.cardField,
+            className: modules_493f5509.cardField,
             children: [jsxs("span", {
-              className: styles$2.cardLabel,
+              className: modules_493f5509.cardLabel,
               children: [column.title, ":"]
             }), jsx("span", {
-              className: styles$2.cardValue,
+              className: modules_493f5509.cardValue,
               children: column.render ? column.render(value, record, index) : String(value || "")
             })]
           }, column.key);
         })
       }), actions.length > 0 && jsx("div", {
-        className: styles$2.cardActions,
+        className: modules_493f5509.cardActions,
         children: actions.map(function (action) {
           return jsxs("button", {
-            className: "".concat(styles$2.cardActionButton, " ").concat(styles$2["cardActionButton".concat(action.type || "default")]),
+            className: "".concat(modules_493f5509.cardActionButton, " ").concat(modules_493f5509["cardActionButton".concat(action.type || "default")]),
             onClick: function onClick(e) {
               e.stopPropagation();
               action.onClick(record, index);
@@ -1235,7 +1108,7 @@ var MobileCard = function MobileCard(_ref) {
   };
   if (data.length === 0) {
     return jsx("div", {
-      className: styles$2.mobileEmptyState,
+      className: modules_493f5509.mobileEmptyState,
       "data-testid": "".concat(testId, "-empty"),
       children: jsx("p", {
         children: locale.noData
@@ -1243,15 +1116,21 @@ var MobileCard = function MobileCard(_ref) {
     });
   }
   return jsx("div", {
-    className: styles$2.mobileCardContainer,
+    className: modules_493f5509.mobileCardContainer,
+    style: {
+      borderColor: theme.borderColor,
+      borderRadius: theme.borderRadius,
+      boxShadow: theme.boxShadow,
+      fontFamily: theme.fontFamily
+    },
     "data-testid": testId,
     children: data.map(renderCardContent)
   });
-};
+}
 
-var styles$1 = {"virtualizedContainer":"VirtualizedTable-module_virtualizedContainer__BJSO2","virtualizedHeader":"VirtualizedTable-module_virtualizedHeader__NM5YL","virtualHeaderCell":"VirtualizedTable-module_virtualHeaderCell__qhVoH","virtualizedList":"VirtualizedTable-module_virtualizedList__asBjg","virtualRow":"VirtualizedTable-module_virtualRow__t-Kw5","virtualCell":"VirtualizedTable-module_virtualCell__JFIEf","virtualizedEmptyState":"VirtualizedTable-module_virtualizedEmptyState__dGBjY"};
+var modules_a30a15d1 = {"virtualizedContainer":"VirtualizedTable_module_virtualizedContainer__3602dba0","virtualizedHeader":"VirtualizedTable_module_virtualizedHeader__3602dba0","virtualHeaderCell":"VirtualizedTable_module_virtualHeaderCell__3602dba0","virtualizedList":"VirtualizedTable_module_virtualizedList__3602dba0","virtualRow":"VirtualizedTable_module_virtualRow__3602dba0","virtualCell":"VirtualizedTable_module_virtualCell__3602dba0","virtualizedEmptyState":"VirtualizedTable_module_virtualizedEmptyState__3602dba0"};
 
-var Row = function Row(_ref) {
+function Row(_ref) {
   var index = _ref.index,
     style = _ref.style,
     data = _ref.data;
@@ -1260,11 +1139,11 @@ var Row = function Row(_ref) {
   var record = items[index];
   return jsx("div", {
     style: style,
-    className: styles$1.virtualRow,
+    className: modules_a30a15d1.virtualRow,
     children: columns.map(function (column) {
       var value = column.dataIndex ? typeof column.dataIndex === "function" ? column.dataIndex(record, index) : getNestedValue(record, column.dataIndex) : record[column.key];
       return jsx("div", {
-        className: styles$1.virtualCell,
+        className: modules_a30a15d1.virtualCell,
         style: {
           width: column.width || "auto",
           textAlign: column.align || "left"
@@ -1273,15 +1152,15 @@ var Row = function Row(_ref) {
       }, column.key);
     })
   });
-};
-var VirtualizedTable = function VirtualizedTable(_ref2) {
+}
+function VirtualizedTable(_ref2) {
   var data = _ref2.data,
     columns = _ref2.columns,
     rowHeight = _ref2.rowHeight,
     height = _ref2.height,
-    locale = _ref2.locale;
-    _ref2.theme;
-    var _ref2$testId = _ref2.testId,
+    locale = _ref2.locale,
+    theme = _ref2.theme,
+    _ref2$testId = _ref2.testId,
     testId = _ref2$testId === void 0 ? "virtualized-table" : _ref2$testId;
   var itemData = useMemo(function () {
     return {
@@ -1293,7 +1172,7 @@ var VirtualizedTable = function VirtualizedTable(_ref2) {
   }, [data, columns]);
   if (data.length === 0) {
     return jsx("div", {
-      className: styles$1.virtualizedEmptyState,
+      className: modules_a30a15d1.virtualizedEmptyState,
       "data-testid": "".concat(testId, "-empty"),
       children: jsx("p", {
         children: locale.noData
@@ -1301,16 +1180,23 @@ var VirtualizedTable = function VirtualizedTable(_ref2) {
     });
   }
   return jsxs("div", {
-    className: styles$1.virtualizedContainer,
+    className: modules_a30a15d1.virtualizedContainer,
+    style: {
+      borderColor: theme.borderColor,
+      borderRadius: theme.borderRadius,
+      boxShadow: theme.boxShadow,
+      fontFamily: theme.fontFamily
+    },
     "data-testid": testId,
     children: [jsx("div", {
-      className: styles$1.virtualizedHeader,
+      className: modules_a30a15d1.virtualizedHeader,
       children: itemData.columns.map(function (column) {
         return jsx("div", {
-          className: styles$1.virtualHeaderCell,
+          className: modules_a30a15d1.virtualHeaderCell,
           style: {
             width: column.width || "auto",
-            textAlign: column.align || "left"
+            textAlign: column.align || "left",
+            backgroundColor: theme.headerBg
           },
           children: column.title
         }, column.key);
@@ -1321,13 +1207,13 @@ var VirtualizedTable = function VirtualizedTable(_ref2) {
       itemCount: data.length,
       itemSize: rowHeight,
       itemData: itemData,
-      className: styles$1.virtualizedList,
+      className: modules_a30a15d1.virtualizedList,
       children: Row
     })]
   });
-};
+}
 
-var styles = {"tableContainer":"Table-module_tableContainer__Gf0Qf","containerHeader":"Table-module_containerHeader__fXnk9","tableTitle":"Table-module_tableTitle__y3Qhu","tableControls":"Table-module_tableControls__mVIOU","globalSearch":"Table-module_globalSearch__4tDAx","searchInput":"Table-module_searchInput__WLr2q","clearSearchButton":"Table-module_clearSearchButton__l3SKK","clearFiltersButton":"Table-module_clearFiltersButton__Hsl9a","exportButton":"Table-module_exportButton__UzjQC","recordSummaryWrapper":"Table-module_recordSummaryWrapper__1qLNb","recordSummary":"Table-module_recordSummary__t-SrI","itemsPerPageContainer":"Table-module_itemsPerPageContainer__KD-Fx","itemsPerPageLabel":"Table-module_itemsPerPageLabel__XWVXu","tableWrapper":"Table-module_tableWrapper__WneDh","table":"Table-module_table__5TBGM","stickyHeader":"Table-module_stickyHeader__sMsY1","tableHeader":"Table-module_tableHeader__fbcw4","headerContent":"Table-module_headerContent__XcZcG","headerTitle":"Table-module_headerTitle__KGNPP","sortIcon":"Table-module_sortIcon__jXcZl","sortIconActive":"Table-module_sortIconActive__aG6Fm","filterIcon":"Table-module_filterIcon__VJsZq","filterIconActive":"Table-module_filterIconActive__-r8-k","tableRow":"Table-module_tableRow__EhQU9","selectedRow":"Table-module_selectedRow__y-4M9","tableCell":"Table-module_tableCell__H-Q5E","copyableCell":"Table-module_copyableCell__qx7s3","copyableContent":"Table-module_copyableContent__UegFX","copyIcon":"Table-module_copyIcon__OKgsx","checkboxContainer":"Table-module_checkboxContainer__9W80K","checkbox":"Table-module_checkbox__uB8f0","disabled":"Table-module_disabled__dHuoo","actionsContainer":"Table-module_actionsContainer__qd3Qj","actionButton":"Table-module_actionButton__gBF0x","actionButtonprimary":"Table-module_actionButtonprimary__YMSZW","actionButtondanger":"Table-module_actionButtondanger__0EQrj","actionButtonlink":"Table-module_actionButtonlink__65ltf","stickyColumn":"Table-module_stickyColumn__sTdbA","emptyState":"Table-module_emptyState__E2nSH","emptyStateContent":"Table-module_emptyStateContent__brD2H","emptyStateIcon":"Table-module_emptyStateIcon__2NNB-","loadingContainer":"Table-module_loadingContainer__WazmT","loadingSpinner":"Table-module_loadingSpinner__5xHS3","spinner":"Table-module_spinner__KKiox","spin":"Table-module_spin__VBj3g","noPermission":"Table-module_noPermission__8Zv5E","tableInfo":"Table-module_tableInfo__S62Aj","paginationContainer":"Table-module_paginationContainer__mjDju","pagination":"Table-module_pagination__MZurs","active":"Table-module_active__etioB","paginationLink":"Table-module_paginationLink__w5e4s","paginationDisabled":"Table-module_paginationDisabled__2200t","disabledPagination":"Table-module_disabledPagination__fIeBb","warn":"Table-module_warn__rebJm","infoSection":"Table-module_infoSection__ALjGg","flightName":"Table-module_flightName__GxnBT","carrier":"Table-module_carrier__ITOGN","flightDetail":"Table-module_flightDetail__w7tVX","exportContainer":"Table-module_exportContainer__Mhvbf","title":"Table-module_title__CyT9-","columnHeader":"Table-module_columnHeader__E-0hn","editIcon":"Table-module_editIcon__HbrGj"};
+var modules_2e8406c7 = {"tableContainer":"Table_module_tableContainer__5b141d47","containerHeader":"Table_module_containerHeader__5b141d47","tableTitle":"Table_module_tableTitle__5b141d47","tableControls":"Table_module_tableControls__5b141d47","globalSearch":"Table_module_globalSearch__5b141d47","searchInput":"Table_module_searchInput__5b141d47","clearSearchButton":"Table_module_clearSearchButton__5b141d47","clearFiltersButton":"Table_module_clearFiltersButton__5b141d47","exportButton":"Table_module_exportButton__5b141d47","recordSummaryWrapper":"Table_module_recordSummaryWrapper__5b141d47","recordSummary":"Table_module_recordSummary__5b141d47","itemsPerPageContainer":"Table_module_itemsPerPageContainer__5b141d47","itemsPerPageLabel":"Table_module_itemsPerPageLabel__5b141d47","tableWrapper":"Table_module_tableWrapper__5b141d47","table":"Table_module_table__5b141d47","stickyHeader":"Table_module_stickyHeader__5b141d47","tableHeader":"Table_module_tableHeader__5b141d47","columnResizeHandle":"Table_module_columnResizeHandle__5b141d47","headerContent":"Table_module_headerContent__5b141d47","headerTitle":"Table_module_headerTitle__5b141d47","sortIcon":"Table_module_sortIcon__5b141d47","sortIconActive":"Table_module_sortIconActive__5b141d47","filterIcon":"Table_module_filterIcon__5b141d47","filterButton":"Table_module_filterButton__5b141d47","filterIconActive":"Table_module_filterIconActive__5b141d47","tableRow":"Table_module_tableRow__5b141d47","selectedRow":"Table_module_selectedRow__5b141d47","tableCell":"Table_module_tableCell__5b141d47","copyableCell":"Table_module_copyableCell__5b141d47","copyableContent":"Table_module_copyableContent__5b141d47","copyIcon":"Table_module_copyIcon__5b141d47","checkboxContainer":"Table_module_checkboxContainer__5b141d47","checkbox":"Table_module_checkbox__5b141d47","disabled":"Table_module_disabled__5b141d47","actionsContainer":"Table_module_actionsContainer__5b141d47","actionButton":"Table_module_actionButton__5b141d47","actionButtonprimary":"Table_module_actionButtonprimary__5b141d47","actionButtondanger":"Table_module_actionButtondanger__5b141d47","actionButtonlink":"Table_module_actionButtonlink__5b141d47","stickyColumn":"Table_module_stickyColumn__5b141d47","emptyState":"Table_module_emptyState__5b141d47","emptyStateContent":"Table_module_emptyStateContent__5b141d47","emptyStateIcon":"Table_module_emptyStateIcon__5b141d47","loadingContainer":"Table_module_loadingContainer__5b141d47","loadingSpinner":"Table_module_loadingSpinner__5b141d47","spinner":"Table_module_spinner__5b141d47","spin":"Table_module_spin__5b141d47","noPermission":"Table_module_noPermission__5b141d47","tableInfo":"Table_module_tableInfo__5b141d47","paginationContainer":"Table_module_paginationContainer__5b141d47","pagination":"Table_module_pagination__5b141d47","active":"Table_module_active__5b141d47","paginationLink":"Table_module_paginationLink__5b141d47","paginationDisabled":"Table_module_paginationDisabled__5b141d47","disabledPagination":"Table_module_disabledPagination__5b141d47","warn":"Table_module_warn__5b141d47","infoSection":"Table_module_infoSection__5b141d47","flightName":"Table_module_flightName__5b141d47","carrier":"Table_module_carrier__5b141d47","flightDetail":"Table_module_flightDetail__5b141d47","title":"Table_module_title__5b141d47","columnHeader":"Table_module_columnHeader__5b141d47","editIcon":"Table_module_editIcon__5b141d47"};
 
 var _excluded = ["columns", "data", "title", "loading", "loadingComponent", "pagination", "sortConfig", "multiSort", "filterConfig", "globalSearch", "searchPlaceholder", "actions", "rowSelection", "rowKey", "rowClassName", "rowStyle", "tableStyle", "containerStyle", "theme", "locale", "exportConfig", "virtualization", "responsive", "mobileCardView", "stickyHeader", "stickyColumns", "resizable", "reorderable", "emptyState", "permissions", "onSort", "onFilter", "onPaginationChange", "onRowClick", "onRowDoubleClick", "onRowContextMenu", "onColumnResize", "onColumnReorder", "onExport", "aria-label", "aria-describedby", "data-testid"];
 function Table(_ref) {
@@ -1377,10 +1263,12 @@ function Table(_ref) {
     _ref$mobileCardView = _ref.mobileCardView,
     mobileCardView = _ref$mobileCardView === void 0 ? true : _ref$mobileCardView,
     _ref$stickyHeader = _ref.stickyHeader,
-    stickyHeader = _ref$stickyHeader === void 0 ? false : _ref$stickyHeader;
-    _ref.stickyColumns;
-    _ref.resizable;
-    var _ref$reorderable = _ref.reorderable,
+    stickyHeader = _ref$stickyHeader === void 0 ? false : _ref$stickyHeader,
+    _ref$stickyColumns = _ref.stickyColumns,
+    stickyColumns = _ref$stickyColumns === void 0 ? false : _ref$stickyColumns,
+    _ref$resizable = _ref.resizable,
+    resizable = _ref$resizable === void 0 ? false : _ref$resizable,
+    _ref$reorderable = _ref.reorderable,
     reorderable = _ref$reorderable === void 0 ? false : _ref$reorderable,
     emptyState = _ref.emptyState,
     _ref$permissions = _ref.permissions,
@@ -1389,14 +1277,14 @@ function Table(_ref) {
       "export": true
     } : _ref$permissions,
     onSort = _ref.onSort,
-    onFilter = _ref.onFilter;
-    _ref.onPaginationChange;
-    var onRowClick = _ref.onRowClick,
+    onFilter = _ref.onFilter,
+    onPaginationChange = _ref.onPaginationChange,
+    onRowClick = _ref.onRowClick,
     onRowDoubleClick = _ref.onRowDoubleClick,
     onRowContextMenu = _ref.onRowContextMenu,
-    onColumnResize = _ref.onColumnResize;
-    _ref.onColumnReorder;
-    var onExport = _ref.onExport,
+    onColumnResize = _ref.onColumnResize,
+    onColumnReorder = _ref.onColumnReorder,
+    onExport = _ref.onExport,
     ariaLabel = _ref["aria-label"],
     ariaDescribedBy = _ref["aria-describedby"],
     _ref$dataTestid = _ref["data-testid"],
@@ -1405,6 +1293,14 @@ function Table(_ref) {
   // Merge with default configurations
   var mergedLocale = _objectSpread2(_objectSpread2({}, defaultLocale), locale);
   var mergedTheme = _objectSpread2(_objectSpread2({}, defaultTheme), theme);
+  var themeStyles = {
+    "--primary-color": mergedTheme.primaryColor,
+    "--primary-hover-color": mergedTheme.primaryColor,
+    "--border-color": mergedTheme.borderColor,
+    "--header-bg-color": mergedTheme.headerBg,
+    "--row-hover-bg-color": mergedTheme.rowHoverBg,
+    "--selected-row-bg-color": mergedTheme.selectedRowBg
+  };
   var _useLocalStorage = useLocalStorage("table-column-widths-".concat(testId), {}),
     _useLocalStorage2 = _slicedToArray(_useLocalStorage, 2),
     columnWidths = _useLocalStorage2[0],
@@ -1413,8 +1309,8 @@ function Table(_ref) {
       return col.key;
     })),
     _useLocalStorage4 = _slicedToArray(_useLocalStorage3, 2),
-    columnOrder = _useLocalStorage4[0];
-    _useLocalStorage4[1];
+    columnOrder = _useLocalStorage4[0],
+    setColumnOrder = _useLocalStorage4[1];
   var _useState = useState(null),
     _useState2 = _slicedToArray(_useState, 2),
     copiedCell = _useState2[0],
@@ -1427,12 +1323,11 @@ function Table(_ref) {
     _useState6 = _slicedToArray(_useState5, 2),
     isMobile = _useState6[0],
     setIsMobile = _useState6[1];
+  var draggedColumnKey = useRef(null);
   var _useTableSort = useTableSort(data, initialSortConfig),
     sortedData = _useTableSort.sortedData,
     sortConfig = _useTableSort.sortConfig,
     handleSort = _useTableSort.handleSort;
-    _useTableSort.resetSort;
-    _useTableSort.setSortConfig;
   var _useTableFilter = useTableFilter(sortedData, initialFilterConfig),
     filteredData = _useTableFilter.filteredData,
     filterConfig = _useTableFilter.filterConfig,
@@ -1441,7 +1336,6 @@ function Table(_ref) {
     clearFilter = _useTableFilter.clearFilter,
     clearAllFilters = _useTableFilter.clearAllFilters,
     setGlobalSearchTerm = _useTableFilter.setGlobalSearchTerm;
-  useDebounce(globalSearchTerm, 300);
   var _useTablePagination = useTablePagination(filteredData, pagination === false ? filteredData.length : (pagination === null || pagination === void 0 ? void 0 : pagination.pageSize) || 10),
     paginatedData = _useTablePagination.paginatedData,
     current = _useTablePagination.current,
@@ -1454,8 +1348,8 @@ function Table(_ref) {
   var selection = useTableSelection(paginatedData, rowKey, (rowSelection === null || rowSelection === void 0 ? void 0 : rowSelection.type) || "checkbox");
   //Legacy props support for backward compatibility
   useEffect(function () {
-    if (legacyProps.columns && legacyProps.columnDisplayNames) {
-      console.warn("Using legacy columns prop. Please migrate to new columns format.");
+    if (legacyProps.columnDisplayNames) {
+      console.warn("columnDisplayNames is deprecated. Use column titles instead.");
     }
   }, [legacyProps]);
   useEffect(function () {
@@ -1474,6 +1368,12 @@ function Table(_ref) {
       rowSelection.onChange(selection.selectedKeys, selection.selectedRows);
     }
   }, [selection === null || selection === void 0 ? void 0 : selection.selectedKeys, selection === null || selection === void 0 ? void 0 : selection.selectedRows, rowSelection]);
+  useEffect(function () {
+    onPaginationChange === null || onPaginationChange === void 0 ? void 0 : onPaginationChange({
+      current: current,
+      pageSize: pageSize
+    });
+  }, [current, pageSize, onPaginationChange]);
   //Column management
   var processedColumns = useMemo(function () {
     var processed = columns.map(function (col) {
@@ -1503,42 +1403,42 @@ function Table(_ref) {
     onFilter === null || onFilter === void 0 ? void 0 : onFilter(filterConfig);
   }, [handleFilter, resetPagination, filterConfig, onFilter]);
   var handleCellCopy = useCallback(/*#__PURE__*/function () {
-    var _ref2 = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee(value, cellKey) {
-      return _regeneratorRuntime().wrap(function _callee$(_context) {
-        while (1) switch (_context.prev = _context.next) {
+    var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(value, cellKey) {
+      var _t;
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.p = _context.n) {
           case 0:
             if (value) {
-              _context.next = 2;
+              _context.n = 1;
               break;
             }
-            return _context.abrupt("return");
-          case 2:
-            _context.prev = 2;
-            _context.next = 5;
+            return _context.a(2);
+          case 1:
+            _context.p = 1;
+            _context.n = 2;
             return navigator.clipboard.writeText(String(value));
-          case 5:
+          case 2:
             setCopiedCell(cellKey);
             setTimeout(function () {
               return setCopiedCell(null);
             }, 2000);
-            _context.next = 12;
+            _context.n = 4;
             break;
-          case 9:
-            _context.prev = 9;
-            _context.t0 = _context["catch"](2);
-            console.warn("Failed to copy to clipboard:", _context.t0);
-          case 12:
-          case "end":
-            return _context.stop();
+          case 3:
+            _context.p = 3;
+            _t = _context.v;
+            console.warn("Failed to copy to clipboard:", _t);
+          case 4:
+            return _context.a(2);
         }
-      }, _callee, null, [[2, 9]]);
+      }, _callee, null, [[1, 3]]);
     }));
     return function (_x, _x2) {
       return _ref2.apply(this, arguments);
     };
   }(), []);
   var handleExportData = useCallback(function () {
-    if (!onExport && !exportConfig) {
+    if (!onExport) {
       // Default CSV export
       var exportColumns = (exportConfig === null || exportConfig === void 0 ? void 0 : exportConfig.columns) || processedColumns.map(function (col) {
         return col.key;
@@ -1555,12 +1455,29 @@ function Table(_ref) {
       onExport === null || onExport === void 0 ? void 0 : onExport(filteredData, exportConfig || {});
     }
   }, [onExport, exportConfig, processedColumns, filteredData]);
-  useCallback(function (columnKey, width) {
-    setColumnWidths(function (prev) {
-      return _objectSpread2(_objectSpread2({}, prev), {}, _defineProperty({}, columnKey, width));
-    });
-    onColumnResize === null || onColumnResize === void 0 ? void 0 : onColumnResize(columnKey, width);
-  }, [setColumnWidths, onColumnResize]);
+  var handleColumnResize = useCallback(function (event, column) {
+    var _a, _b, _c;
+    if (!resizable && !column.resizable) return;
+    event.preventDefault();
+    event.stopPropagation();
+    var startX = event.clientX;
+    var startWidth = (_c = (_a = columnWidths[column.key]) !== null && _a !== void 0 ? _a : (_b = event.currentTarget.parentElement) === null || _b === void 0 ? void 0 : _b.getBoundingClientRect().width) !== null && _c !== void 0 ? _c : 0;
+    var width = startWidth;
+    var handleMouseMove = function handleMouseMove(moveEvent) {
+      var _a, _b;
+      width = Math.max((_a = column.minWidth) !== null && _a !== void 0 ? _a : 40, Math.min((_b = column.maxWidth) !== null && _b !== void 0 ? _b : Number.POSITIVE_INFINITY, startWidth + moveEvent.clientX - startX));
+      setColumnWidths(function (previous) {
+        return _objectSpread2(_objectSpread2({}, previous), {}, _defineProperty({}, column.key, width));
+      });
+    };
+    var _handleMouseUp = function handleMouseUp() {
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseup", _handleMouseUp);
+      onColumnResize === null || onColumnResize === void 0 ? void 0 : onColumnResize(column.key, width);
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mouseup", _handleMouseUp);
+  }, [columnWidths, onColumnResize, resizable, setColumnWidths]);
   // Render helpers
   var renderSortIcon = function renderSortIcon(column) {
     if (!column.sortable) return null;
@@ -1569,13 +1486,13 @@ function Table(_ref) {
     });
     if (!sortState) {
       return jsx(MdUnfoldMore, {
-        className: styles.sortIcon
+        className: modules_2e8406c7.sortIcon
       });
     }
     return sortState.direction === "asc" ? jsx(MdArrowUpward, {
-      className: "".concat(styles.sortIcon, " ").concat(styles.sortIconActive)
+      className: "".concat(modules_2e8406c7.sortIcon, " ").concat(modules_2e8406c7.sortIconActive)
     }) : jsx(MdArrowDownward, {
-      className: "".concat(styles.sortIcon, " ").concat(styles.sortIconActive)
+      className: "".concat(modules_2e8406c7.sortIcon, " ").concat(modules_2e8406c7.sortIconActive)
     });
   };
   var renderCellContent = function renderCellContent(value, record, column, index) {
@@ -1588,17 +1505,17 @@ function Table(_ref) {
       var cellKey = "".concat(getRowKey(record, index), "-").concat(column.key);
       var isCopied = copiedCell === cellKey;
       return jsxs("div", {
-        className: styles.copyableCell,
+        className: modules_2e8406c7.copyableCell,
         children: [jsx("span", {
           onClick: function onClick() {
             return handleCellCopy(value, cellKey);
           },
-          className: styles.copyableContent,
+          className: modules_2e8406c7.copyableContent,
           "data-tooltip-id": "copy-tooltip-".concat(cellKey),
           "data-tooltip-content": isCopied ? mergedLocale.copied : mergedLocale.copyTooltip,
           children: String(value || "")
         }), jsx(MdContentCopy, {
-          className: styles.copyIcon,
+          className: modules_2e8406c7.copyIcon,
           onClick: function onClick() {
             return handleCellCopy(value, cellKey);
           }
@@ -1614,7 +1531,38 @@ function Table(_ref) {
   var renderHeaderCell = function renderHeaderCell(column) {
     var _a;
     return jsxs("th", {
-      className: "".concat(styles.tableHeader, " ").concat(column.fixed ? styles.stickyColumn : ""),
+      className: "".concat(modules_2e8406c7.tableHeader, " ").concat(stickyColumns && column.fixed ? modules_2e8406c7.stickyColumn : ""),
+      draggable: reorderable,
+      onDragStart: function onDragStart() {
+        draggedColumnKey.current = column.key;
+      },
+      onDragOver: function onDragOver(event) {
+        if (reorderable) event.preventDefault();
+      },
+      onDrop: function onDrop(event) {
+        event.preventDefault();
+        var sourceKey = draggedColumnKey.current;
+        draggedColumnKey.current = null;
+        if (!reorderable || !sourceKey || sourceKey === column.key) return;
+        var nextOrder = columnOrder.filter(function (key) {
+          return processedColumns.some(function (item) {
+            return item.key === key;
+          });
+        });
+        var sourceIndex = nextOrder.indexOf(sourceKey);
+        var targetIndex = nextOrder.indexOf(column.key);
+        if (sourceIndex < 0 || targetIndex < 0) return;
+        nextOrder.splice(sourceIndex, 1);
+        nextOrder.splice(targetIndex, 0, sourceKey);
+        setColumnOrder(nextOrder);
+        onColumnReorder === null || onColumnReorder === void 0 ? void 0 : onColumnReorder(nextOrder.map(function (key) {
+          return processedColumns.find(function (item) {
+            return item.key === key;
+          });
+        }).filter(function (item) {
+          return item !== undefined;
+        }));
+      },
       style: _objectSpread2({
         width: column.width,
         minWidth: column.minWidth,
@@ -1625,20 +1573,26 @@ function Table(_ref) {
         return column.sortable && handleSortClick(column.key);
       },
       children: [jsxs("div", {
-        className: styles.headerContent,
+        className: modules_2e8406c7.headerContent,
         children: [jsx("span", {
-          className: styles.headerTitle,
+          className: modules_2e8406c7.headerTitle,
           children: column.title
-        }), renderSortIcon(column), column.filterable && jsx(MdFilterList, {
-          className: "".concat(styles.filterIcon, " ").concat(filterConfig.some(function (f) {
-            return f.key === column.key;
-          }) ? styles.filterIconActive : ""),
+        }), renderSortIcon(column), column.filterable && jsx("button", {
+          type: "button",
+          className: modules_2e8406c7.filterButton,
+          "aria-label": "Filter ".concat(column.title),
+          "aria-expanded": Boolean(filterVisible[column.key]),
           onClick: function onClick(e) {
             e.stopPropagation();
             setFilterVisible(function (prev) {
               return _objectSpread2(_objectSpread2({}, prev), {}, _defineProperty({}, column.key, !prev[column.key]));
             });
-          }
+          },
+          children: jsx(MdFilterList, {
+            className: "".concat(modules_2e8406c7.filterIcon, " ").concat(filterConfig.some(function (f) {
+              return f.key === column.key;
+            }) ? modules_2e8406c7.filterIconActive : "")
+          })
         })]
       }), filterVisible[column.key] && jsx(ColumnFilter, {
         column: column,
@@ -1652,13 +1606,23 @@ function Table(_ref) {
           return clearFilter(column.key);
         },
         locale: mergedLocale
+      }), (resizable || column.resizable) && jsx("button", {
+        type: "button",
+        className: modules_2e8406c7.columnResizeHandle,
+        "aria-label": "Resize ".concat(column.title, " column"),
+        onMouseDown: function onMouseDown(event) {
+          return handleColumnResize(event, column);
+        },
+        onClick: function onClick(event) {
+          return event.stopPropagation();
+        }
       })]
     }, column.key);
   };
   var renderBodyCell = function renderBodyCell(record, column, index) {
     var value = column.dataIndex ? typeof column.dataIndex === "function" ? column.dataIndex(record, index) : getNestedValue(record, column.dataIndex) : record[column.key];
     return jsx("td", {
-      className: "".concat(styles.tableCell, " ").concat(column.fixed ? styles.stickyColumn : ""),
+      className: "".concat(modules_2e8406c7.tableCell, " ").concat(stickyColumns && column.fixed ? modules_2e8406c7.stickyColumn : ""),
       style: _objectSpread2({
         textAlign: column.align || "left"
       }, column.cellStyle),
@@ -1671,9 +1635,9 @@ function Table(_ref) {
   var renderSelectionColumn = function renderSelectionColumn() {
     if (!rowSelection) return null;
     return jsx("th", {
-      className: styles.tableHeader,
+      className: modules_2e8406c7.tableHeader,
       children: rowSelection.type === "checkbox" && jsx("div", {
-        className: styles.checkboxContainer,
+        className: modules_2e8406c7.checkboxContainer,
         role: "checkbox",
         "aria-checked": selection.isAllSelected ? "true" : selection.isIndeterminate ? "mixed" : "false",
         tabIndex: 0,
@@ -1687,11 +1651,11 @@ function Table(_ref) {
           }
         },
         children: selection.isAllSelected ? jsx(MdCheckBox, {
-          className: styles.checkbox
+          className: modules_2e8406c7.checkbox
         }) : selection.isIndeterminate ? jsx(MdIndeterminateCheckBox, {
-          className: styles.checkbox
+          className: modules_2e8406c7.checkbox
         }) : jsx(MdCheckBoxOutlineBlank, {
-          className: styles.checkbox
+          className: modules_2e8406c7.checkbox
         })
       })
     });
@@ -1702,9 +1666,9 @@ function Table(_ref) {
     var isSelected = selection.isSelected(record, index);
     var checkboxProps = ((_a = rowSelection.getCheckboxProps) === null || _a === void 0 ? void 0 : _a.call(rowSelection, record)) || {};
     return jsx("td", {
-      className: styles.tableCell,
+      className: modules_2e8406c7.tableCell,
       children: jsx("div", {
-        className: styles.checkboxContainer,
+        className: modules_2e8406c7.checkboxContainer,
         role: "checkbox",
         "aria-checked": isSelected ? "true" : "false",
         "aria-disabled": checkboxProps.disabled || false,
@@ -1719,9 +1683,9 @@ function Table(_ref) {
           }
         },
         children: isSelected ? jsx(MdCheckBox, {
-          className: "".concat(styles.checkbox, " ").concat(checkboxProps.disabled ? styles.disabled : "")
+          className: "".concat(modules_2e8406c7.checkbox, " ").concat(checkboxProps.disabled ? modules_2e8406c7.disabled : "")
         }) : jsx(MdCheckBoxOutlineBlank, {
-          className: "".concat(styles.checkbox, " ").concat(checkboxProps.disabled ? styles.disabled : "")
+          className: "".concat(modules_2e8406c7.checkbox, " ").concat(checkboxProps.disabled ? modules_2e8406c7.disabled : "")
         })
       })
     });
@@ -1729,7 +1693,7 @@ function Table(_ref) {
   // Don't render if no read permission
   if (!permissions.read) {
     return jsx("div", {
-      className: styles.noPermission,
+      className: modules_2e8406c7.noPermission,
       "data-testid": "".concat(testId, "-no-permission"),
       children: mergedLocale.noPermission
     });
@@ -1737,12 +1701,12 @@ function Table(_ref) {
   // Loading state
   if (loading) {
     return jsx("div", {
-      className: styles.loadingContainer,
+      className: modules_2e8406c7.loadingContainer,
       "data-testid": "".concat(testId, "-loading"),
       children: loadingComponent || jsxs("div", {
-        className: styles.loadingSpinner,
+        className: modules_2e8406c7.loadingSpinner,
         children: [jsx(MdRefresh, {
-          className: styles.spinner
+          className: modules_2e8406c7.spinner
         }), jsx("span", {
           children: mergedLocale.loading
         })]
@@ -1776,20 +1740,25 @@ function Table(_ref) {
   }
   var displayData = pagination === false ? filteredData : paginatedData;
   return jsxs("div", {
-    className: styles.tableContainer,
-    style: _objectSpread2(_objectSpread2({}, containerStyle), mergedTheme),
+    className: modules_2e8406c7.tableContainer,
+    style: _objectSpread2(_objectSpread2({}, containerStyle), {}, {
+      borderColor: mergedTheme.borderColor,
+      borderRadius: mergedTheme.borderRadius,
+      boxShadow: mergedTheme.boxShadow,
+      fontFamily: mergedTheme.fontFamily
+    }, themeStyles),
     "data-testid": testId,
     "aria-label": ariaLabel,
     "aria-describedby": ariaDescribedBy,
     children: [jsxs("div", {
-      className: styles.containerHeader,
+      className: modules_2e8406c7.containerHeader,
       children: [title && jsx("h2", {
-        className: styles.tableTitle,
+        className: modules_2e8406c7.tableTitle,
         children: title
       }), jsxs("div", {
-        className: styles.tableControls,
+        className: modules_2e8406c7.tableControls,
         children: [globalSearch && jsxs("div", {
-          className: styles.globalSearch,
+          className: modules_2e8406c7.globalSearch,
           children: [jsx("input", {
             type: "text",
             placeholder: searchPlaceholder || mergedLocale.filterPlaceholder,
@@ -1797,42 +1766,42 @@ function Table(_ref) {
             onChange: function onChange(e) {
               return setGlobalSearchTerm(e.target.value);
             },
-            className: styles.searchInput,
+            className: modules_2e8406c7.searchInput,
             "data-testid": "".concat(testId, "-global-search")
           }), globalSearchTerm && jsx(MdClear, {
-            className: styles.clearSearchButton,
+            className: modules_2e8406c7.clearSearchButton,
             onClick: function onClick() {
               return setGlobalSearchTerm("");
             }
           })]
         }), (filterConfig.length > 0 || globalSearchTerm) && jsxs("button", {
-          className: styles.clearFiltersButton,
+          className: modules_2e8406c7.clearFiltersButton,
           onClick: clearAllFilters,
           "data-testid": "".concat(testId, "-clear-filters"),
           children: [jsx(MdClear, {}), " Clear Filters"]
         }), permissions["export"] && (exportConfig || onExport) && jsxs("button", {
-          className: styles.exportButton,
+          className: modules_2e8406c7.exportButton,
           onClick: handleExportData,
           "data-testid": "".concat(testId, "-export"),
           children: [jsx(MdFileDownload, {}), " ", mergedLocale.exportCSV]
         })]
       })]
     }), displayData.length > 0 ? jsx("div", {
-      className: styles.tableWrapper,
+      className: modules_2e8406c7.tableWrapper,
       children: jsxs("table", {
-        className: "".concat(styles.table, " ").concat(stickyHeader ? styles.stickyHeader : ""),
+        className: "".concat(modules_2e8406c7.table, " ").concat(stickyHeader ? modules_2e8406c7.stickyHeader : ""),
         style: tableStyle,
         children: [jsx("thead", {
           children: jsxs("tr", {
             children: [renderSelectionColumn(), processedColumns.map(renderHeaderCell), actions.length > 0 && jsx("th", {
-              className: styles.tableHeader,
+              className: modules_2e8406c7.tableHeader,
               children: "Actions"
             })]
           })
         }), jsx("tbody", {
           children: displayData.map(function (record, index) {
             return jsxs("tr", {
-              className: "".concat(styles.tableRow, " ").concat(typeof rowClassName === "function" ? rowClassName(record, index) : rowClassName || "", " ").concat((selection === null || selection === void 0 ? void 0 : selection.isSelected(record, index)) ? styles.selectedRow : ""),
+              className: "".concat(modules_2e8406c7.tableRow, " ").concat(typeof rowClassName === "function" ? rowClassName(record, index) : rowClassName || "", " ").concat((selection === null || selection === void 0 ? void 0 : selection.isSelected(record, index)) ? modules_2e8406c7.selectedRow : ""),
               style: typeof rowStyle === "function" ? rowStyle(record, index) : rowStyle,
               onClick: function onClick(e) {
                 return onRowClick === null || onRowClick === void 0 ? void 0 : onRowClick(record, index, e);
@@ -1846,12 +1815,12 @@ function Table(_ref) {
               children: [renderSelectionCell(record, index), processedColumns.map(function (column) {
                 return renderBodyCell(record, column, index);
               }), actions.length > 0 && jsx("td", {
-                className: styles.tableCell,
+                className: modules_2e8406c7.tableCell,
                 children: jsx("div", {
-                  className: styles.actionsContainer,
+                  className: modules_2e8406c7.actionsContainer,
                   children: actions.map(function (action) {
                     return jsxs("button", {
-                      className: "".concat(styles.actionButton, " ").concat(styles["actionButton".concat(action.type || "default")]),
+                      className: "".concat(modules_2e8406c7.actionButton, " ").concat(modules_2e8406c7["actionButton".concat(action.type || "default")]),
                       onClick: function onClick() {
                         return action.onClick(record, index);
                       },
@@ -1868,12 +1837,12 @@ function Table(_ref) {
         })]
       })
     }) : jsx("div", {
-      className: styles.emptyState,
+      className: modules_2e8406c7.emptyState,
       "data-testid": "".concat(testId, "-empty"),
       children: emptyState || jsxs("div", {
-        className: styles.emptyStateContent,
+        className: modules_2e8406c7.emptyStateContent,
         children: [jsx(MdFilterList, {
-          className: styles.emptyStateIcon
+          className: modules_2e8406c7.emptyStateIcon
         }), jsx("p", {
           children: mergedLocale.noData
         })]
