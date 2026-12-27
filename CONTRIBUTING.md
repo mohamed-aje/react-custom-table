@@ -266,6 +266,12 @@ export const Table = <T extends TableRowData>({...}: TableProps<T>) => {
 
 ## 🚢 Release Process
 
+Publishing uses npm trusted publishing. In the npm settings for `react-pro-tablex`,
+configure a GitHub Actions trusted publisher for owner `mohamed-aje`, repository
+`react-custom-table`, and workflow filename `publish.yml`, with no environment.
+Push a `v`-prefixed tag matching the package version to trigger the workflow.
+Already published versions cannot be published again; use a new version and tag.
+
 ### Versioning
 
 We follow [Semantic Versioning](https://semver.org/):
