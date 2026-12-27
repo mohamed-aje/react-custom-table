@@ -90,7 +90,7 @@ npm run demo
 
 `npm run storybook` starts the same showcase. Available examples include the employee directory, row selection, row actions, pagination, responsive cards, a large virtualized dataset, loading and empty states, and a custom theme.
 
-The repository includes a GitHub Actions workflow to deploy the showcase to GitHub Pages. Enable GitHub Actions as the Pages source in the repository settings; after deployment, the showcase is available at https://mohamed-aje.github.io/react-custom-table/.
+View the hosted showcase at https://mohamed-aje.github.io/react-custom-table/.
 
 ## Common options
 
